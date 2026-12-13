@@ -1,0 +1,19 @@
+# 构建产物：单文件版 36 MB，不入库（需要时可本地运行 build.ps1 重新生成，或放到 Release）
+/index.html
+
+# 目录版构建产物：上传 CloudBase 用，不入库
+/dist/
+/github-site/
+
+# 素材复核用的临时总览图（体积大，可重新生成）
+/assets/review/
+
+# 锐化前的原图备份，本地保留即可
+/assets/vr_orig/
+
+# 系统/编辑器杂项
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak
+*~

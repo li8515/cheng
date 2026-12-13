@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#a8322d">
+<title>新旅足迹 · 淮安红色研学护照</title>
+<style>
+:root{
+  --paper:#f4ead3; --paper2:#eee0c2; --ink:#2a2118; --ink2:#6b5a45;
+  --red:#a8322d; --red2:#87241f; --gold:#b8860b; --line:#d9c7a4;
+  --ok:#4a7c59;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:"Songti SC","STSong","Noto Serif SC","SimSun","Microsoft YaHei",serif;
+  color:var(--ink);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.55),transparent 45%),
+    radial-gradient(circle at 82% 78%,rgba(168,50,45,.06),transparent 40%),
+    linear-gradient(160deg,#f6edda 0%,#f1e4c8 55%,#ecdcbc 100%);
+  background-attachment:fixed;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.06'/></svg>");
+}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100vh;padding:0 16px 40px}
+.page{display:none}
+.page.active{display:block;animation:pageRoll .52s cubic-bezier(.18,.82,.28,1)}
+@keyframes pageRoll{
+  0%{opacity:.15;transform:perspective(1100px) rotateX(-72deg) translateZ(-60px)}
+  55%{opacity:1;transform:perspective(1100px) rotateX(9deg) translateZ(0)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- 通用 ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 0 6px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(244,234,211,.97) 70%,rgba(244,234,211,0));}
+.back{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.5);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink2);cursor:pointer;flex:0 0 auto}
+.back:active{transform:scale(.94)}
+.topbar h2{margin:0;font-size:17px;letter-spacing:2px;font-weight:600}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:30px;
+  border:1px solid var(--red);background:transparent;color:var(--red);font-family:inherit;font-size:15px;
+  letter-spacing:2px;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#b23a33,#8c2622);color:#fdf6e8;border-color:#7d211d;
+  box-shadow:0 8px 18px -8px rgba(140,38,34,.8)}
+.btn.ghost{border-color:var(--line);color:var(--ink2)}
+.btn.thin{padding:9px 16px;font-size:13px;letter-spacing:1px}
+.btn.block{width:100%}
+.card{background:rgba(255,252,244,.72);border:1px solid var(--line);border-radius:14px;padding:18px;
+  box-shadow:0 10px 24px -20px rgba(60,40,20,.6);margin-bottom:14px}
+.tag{display:inline-block;font-size:12px;letter-spacing:1px;color:var(--red);border:1px solid rgba(168,50,45,.4);
+  border-radius:20px;padding:2px 10px;margin-right:6px}
+.pill{display:inline-block;font-size:11px;letter-spacing:1px;color:var(--ink2);background:rgba(168,50,45,.08);
+  border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.muted{color:var(--ink2)}
+.small{font-size:13px;line-height:1.9}
+.center{text-align:center}
+h3{font-weight:600;letter-spacing:1px}
+
+/* ---------- 首页 ---------- */
+.hero{padding:34px 6px 8px;text-align:center;position:relative}
+.hero .star{width:54px;height:54px;margin:0 auto 14px;display:block}
+.hero h1{margin:0;font-size:34px;letter-spacing:8px;font-weight:700;color:var(--red2);
+  text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hero .sub{margin-top:10px;font-size:14px;letter-spacing:3px;color:var(--ink2)}
+.hero .quote{margin:22px auto 0;max-width:360px;font-size:14px;line-height:2;color:var(--ink2);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 4px}
+.progress{display:flex;align-items:center;gap:12px;margin-top:6px}
+.bar{flex:1;height:8px;border-radius:6px;background:rgba(168,50,45,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c0564d,#8c2622);transition:width .5s}
+.kpi{display:flex;justify-content:space-around;text-align:center;margin:18px 0 4px}
+.kpi b{display:block;font-size:24px;color:var(--red2)}
+.kpi span{font-size:12px;color:var(--ink2);letter-spacing:1px}
+.route{margin:6px 0 0;padding:0;list-style:none}
+.route li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.6}
+.route li:last-child{border-bottom:none}
+.route .dot{flex:0 0 20px;height:20px;border-radius:50%;background:rgba(168,50,45,.1);color:var(--red);
+  font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+
+/* ---------- 地图 ---------- */
+.mapwrap{position:relative;margin:6px -4px 0}
+.mapwrap svg{width:100%;height:auto;display:block}
+.marker{cursor:pointer}
+.marker text{font-family:inherit;font-size:17px;fill:#a8322d;font-weight:700;pointer-events:none}
+.marker.done .dot{fill:#6f100c;stroke:#f0c96a;stroke-width:2.2}
+.marker.done text{fill:#fdf6e8}
+.marker .ring{fill:none;stroke:#f0c96a;stroke-width:1.2;opacity:0}
+.marker.done .ring{opacity:.5;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{r:15;opacity:.5}100%{r:30;opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,252,244,.7);
+  color:var(--ink2);cursor:pointer}
+.chip.done{border-color:rgba(168,50,45,.5);color:var(--red)}
+.legend{font-size:12px;color:var(--ink2);margin-top:12px;line-height:1.8}
+
+/* ---------- 点位详情 ---------- */
+.site-hero{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/10;background:#241c16;box-shadow:0 14px 30px -22px rgba(60,40,20,.9)}
+.site-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.site-hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.05) 30%,rgba(20,14,10,.82) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.site-hero h3{margin:0 0 6px;color:#fdf6e8;font-size:22px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.site-hero .meta{font-size:12px;color:rgba(253,246,232,.8);letter-spacing:1px}
+.site-hero .play{position:absolute;right:14px;bottom:14px;background:rgba(253,246,232,.92);color:var(--red2);
+  border:none;border-radius:26px;padding:10px 16px;font-family:inherit;font-size:13px;letter-spacing:1px;
+  display:flex;align-items:center;gap:6px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);cursor:pointer}
+.story{font-size:15px;line-height:2.05;text-indent:2em;margin:6px 0 14px}
+.source{font-size:12px;color:var(--ink2);border-left:2px solid var(--line);padding-left:10px;line-height:1.8}
+
+/* 缩略图 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.shot{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--line);
+  cursor:pointer;background:#241c16}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.shot:active img{transform:scale(1.05)}
+.shot span{position:absolute;left:0;right:0;bottom:0;font-size:11px;color:#fdf6e8;padding:8px 6px 4px;
+  background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+
+/* 折叠详情 */
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-h{display:flex;align-items:center;gap:10px;padding:13px 2px;font-size:14px;cursor:pointer;letter-spacing:1px}
+.acc-h .k{flex:0 0 22px;height:22px;border-radius:6px;background:rgba(168,50,45,.09);color:var(--red);
+  font-size:12px;display:flex;align-items:center;justify-content:center}
+.acc-h .arw{margin-left:auto;color:var(--ink2);transition:.25s;font-size:12px}
+.acc-item.open .acc-h .arw{transform:rotate(90deg)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:13.5px;line-height:2;color:var(--ink2)}
+.acc-item.open .acc-b{max-height:520px}
+.acc-b div{padding:0 2px 14px 32px}
+
+/* 完成条件 */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14px;line-height:1.6;border-bottom:1px dashed var(--line)}
+.chk:last-child{border-bottom:none}
+.chk .b{flex:0 0 20px;height:20px;border-radius:50%;border:1px solid var(--line);color:var(--ink2);
+  font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.chk.ok .b{background:var(--red);border-color:var(--red);color:#fdf6e8}
+.chk.ok{color:var(--ink)}
+.mypic{margin-top:12px;display:flex;gap:10px;align-items:center;border:1px dashed rgba(168,50,45,.32);
+  border-radius:10px;padding:8px;background:rgba(168,50,45,.04);cursor:pointer}
+.mypic img{width:92px;height:62px;object-fit:cover;border-radius:6px;display:block;flex:0 0 auto}
+.mypic span{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.mypic span b{display:block;color:var(--red2);font-size:13px;letter-spacing:1px}
+.sitenav{display:flex;align-items:center;gap:10px;margin:16px 0 6px}
+.sitenav .btn{flex:1;padding:10px 8px;font-size:13px}
+.sitenav .pos{flex:0 0 auto;font-size:12px;color:var(--ink2);letter-spacing:1px}
+@keyframes siteRollIn{
+  0%{opacity:.1;transform:perspective(1000px) rotate3d(1,.18,0,-96deg) translateZ(-140px);filter:brightness(.45)}
+  55%{opacity:1;filter:brightness(1)}
+  74%{transform:perspective(1000px) rotate3d(1,.18,0,8deg) translateZ(0)}
+  100%{opacity:1;transform:none;filter:none}
+}
+#siteBody.roll-in{animation:siteRollIn .66s cubic-bezier(.22,.82,.24,1);transform-origin:50% 30%}
+
+
+/* ---------- 答题 ---------- */
+.q{margin-bottom:22px}
+.q p{margin:0 0 12px;font-size:15px;line-height:1.8}
+.q p b{color:var(--red2)}
+.opt{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;
+  font-size:14px;cursor:pointer;line-height:1.6;background:rgba(255,252,244,.6);transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--red);background:rgba(168,50,45,.07)}
+.opt.right{border-color:#4a7c59;background:rgba(74,124,89,.12)}
+.opt.wrong{border-color:#b03a2e;background:rgba(176,58,46,.12)}
+.opt .k{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);
+  text-align:center;line-height:21px;font-size:12px;margin-right:9px;color:var(--ink2)}
+.exp{font-size:13px;color:var(--ok);line-height:1.8;margin:-2px 0 0;display:none}
+.q.revealed .exp{display:block}
+.result{margin:16px 0;padding:16px;border-radius:12px;background:rgba(168,50,45,.06);
+  border:1px dashed rgba(168,50,45,.35);text-align:center;font-size:15px;line-height:1.9}
+
+/* ---------- 护照 ---------- */
+.passport{background:linear-gradient(160deg,#fbf4e3,#f0e2c4);border:1px solid var(--line);
+  border-radius:16px;padding:20px;box-shadow:0 18px 40px -30px rgba(60,40,20,.9)}
+.passport .head{text-align:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.passport .head h3{margin:0;letter-spacing:6px;font-size:20px;color:var(--red2)}
+.passport .head div{font-size:12px;letter-spacing:2px;color:var(--ink2);margin-top:6px}
+.sealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sealcell{position:relative;aspect-ratio:1;border:1px dashed var(--line);border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center}
+.sealcell.on{border:1px solid rgba(168,50,45,.35);background:rgba(168,50,45,.04)}
+.sealcell .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.sealcell .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,10,.78) 40%,rgba(20,14,10,.06))}
+.sealcell .ch{position:relative;z-index:2;width:44px;height:44px;border-radius:8px;border:2px solid #c9bda6;color:#c9bda6;
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;transform:rotate(-4deg);
+  background:rgba(255,255,255,.14)}
+.sealcell.on .ch{border-color:#e9c0b8;color:#ffe9e2;box-shadow:0 0 0 2px rgba(168,50,45,.12) inset}
+.sealcell .nm{position:relative;z-index:2;font-size:11px;color:var(--ink2);line-height:1.4}
+.sealcell.on .nm{color:#fdf6e8}
+.sealcell.has-photo .ch{opacity:.96}
+
+/* ---------- 证书 ---------- */
+.cert-holder{margin:10px 0;text-align:center}
+.cert-holder img{max-width:100%;border-radius:12px;box-shadow:0 16px 40px -24px rgba(60,40,20,.9)}
+input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,252,244,.8);font-family:inherit;font-size:15px;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--red)}
+
+/* ---------- 提示 ---------- */
+#toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(20px);z-index:120;
+  background:rgba(42,33,24,.94);color:#f6edda;padding:11px 20px;border-radius:24px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.25s;max-width:80%;text-align:center;line-height:1.6}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.vr-open #toast{bottom:186px;z-index:160}
+.foot{text-align:center;font-size:12px;color:var(--ink2);letter-spacing:1px;margin-top:26px;line-height:2}
+
+/* ---------- VR ---------- */
+#vrModal{position:fixed;inset:0;z-index:100;background:#07070a;display:none;
+  overscroll-behavior:contain;touch-action:none}
+#vrModal.open{display:block}
+#vrStage{position:absolute;inset:0;overflow:hidden;perspective:1200px}
+#vrCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vr-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+.vr-hud .row{pointer-events:auto}
+.vr-top{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 0;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.vr-title{color:#fdf6e8;font-size:16px;letter-spacing:2px;line-height:1.5;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.vr-title small{display:block;font-size:11px;letter-spacing:1px;color:rgba(253,246,232,.65);margin-top:3px}
+.vr-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+  background:rgba(0,0,0,.35);color:#fdf6e8;font-size:16px;cursor:pointer;flex:0 0 auto}
+.vr-compass{position:absolute;top:74px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;
+  color:rgba(253,246,232,.7);background:rgba(0,0,0,.32);border-radius:20px;padding:4px 12px}
+.vr-bottom{padding:0 16px 18px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
+.vr-shots{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+.vr-shots .vs{flex:0 0 68px;height:48px;border-radius:8px;overflow:hidden;border:2px solid transparent;
+  opacity:.62;cursor:pointer;background:#191919}
+.vr-shots .vs.on{border-color:#f0d9a8;opacity:1}
+.vr-shots .vs img{width:100%;height:100%;object-fit:cover;display:block}
+.vr-tools{display:flex;gap:8px;flex-wrap:nowrap;height:46px}
+.vr-tools button{flex:1 1 0;min-width:0;height:46px;padding:0 2px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fdf6e8;font-family:inherit;font-size:13px;letter-spacing:1px;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vr-tools button:active{background:rgba(255,255,255,.22)}
+.vr-tools button.shoot{background:linear-gradient(135deg,#c2453c,#8c2622);border-color:#7d211d;
+  box-shadow:0 8px 20px -10px rgba(200,60,50,.9)}
+.vr-tools button.on{background:rgba(240,217,168,.9);color:#4a2c1c;border-color:#f0d9a8}
+@media (max-width:390px){
+  .vr-tools button{font-size:12px;letter-spacing:0}
+  .vr-shots .vs{flex:0 0 58px;height:42px}
+}
+body.vr-open{overflow:hidden}
+.vr-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(253,246,232,.85);
+  font-size:13px;letter-spacing:2px;background:rgba(0,0,0,.4);padding:8px 16px;border-radius:20px;
+  transition:opacity .5s;pointer-events:none}
+.vr-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.vr-flash.on{animation:flash .45s ease}
+@keyframes flash{0%{opacity:.72}100%{opacity:0}}
+#vrStage.rolling #vrCanvas{animation:vrRoll .68s cubic-bezier(.4,0,.2,1)}
+@keyframes vrRoll{
+  0%{transform:rotate3d(1,.35,0,0deg) scale(1)}
+  48%{transform:rotate3d(1,.35,0,190deg) scale(.74);filter:brightness(.5)}
+  52%{transform:rotate3d(1,.35,0,190deg) scale(.74);opacity:.2}
+  100%{transform:rotate3d(1,.35,0,360deg) scale(1);opacity:1}
+}
+.vr-toast{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);background:rgba(240,217,168,.96);
+  color:#3a2418;font-size:13px;padding:9px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:5}
+.vr-toast.on{opacity:1}
+
+/* ===================== 2026 改版：宣纸 · 朱印 · 行楷 ===================== */
+:root{
+  --paper:#f2efe7; --paper2:#e7e2d6; --ink:#211f1c; --ink2:#5f5a51;
+  --red:#9c2a22; --red2:#781b16; --line:#d3ccbd; --ok:#3f6b52; --gold:#b08d5b;
+  --kai:"STXingkai","华文行楷","STKaiti","KaiTi","楷体","FangSong","仿宋",serif;
+  --song:"STZhongsong","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+}
+body{
+  font-family:var(--kai);
+  background:#f2efe7;
+  background-image:
+    radial-gradient(ellipse at 8% 4%,rgba(44,40,34,.07),transparent 42%),
+    radial-gradient(ellipse at 92% 12%,rgba(156,42,34,.05),transparent 38%),
+    radial-gradient(ellipse at 50% 100%,rgba(44,40,34,.05),transparent 55%),
+    linear-gradient(180deg,#f7f4ed 0%,#efebe1 62%,#e8e3d7 100%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4{font-weight:400}
+.topbar h2{letter-spacing:.26em;font-size:17.5px}
+.topbar{background:linear-gradient(180deg,rgba(242,239,231,.97) 72%,rgba(242,239,231,0))}
+.card{background:rgba(252,250,244,.72);border-radius:3px;
+  box-shadow:0 12px 26px -24px rgba(40,30,20,.75);position:relative}
+.card::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+  background:linear-gradient(90deg,var(--red),transparent 62%);opacity:.5}
+.btn{border-radius:2px;letter-spacing:.2em;font-family:var(--kai);font-size:15.5px}
+.btn.primary{background:linear-gradient(160deg,#a8352b,#7a1d17);box-shadow:0 10px 22px -12px rgba(120,27,22,.9)}
+.btn.ghost{border-color:#c9c1b1;color:var(--ink2)}
+.btn.thin{letter-spacing:.12em}
+.tag,.pill{border-radius:2px;letter-spacing:.14em}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1.5px solid rgba(156,42,34,.75);color:var(--red);font-size:12px;line-height:1.05;
+  letter-spacing:0;transform:rotate(-4deg);text-align:center;border-radius:2px}
+
+/* 首页 */
+.hero{padding:42px 6px 10px;text-align:center;position:relative}
+.hero .kicker{font-size:12px;letter-spacing:.52em;color:var(--ink2);opacity:.9}
+.hero h1{margin:10px 0 0;font-size:46px;letter-spacing:.14em;color:var(--red2);font-weight:400;
+  text-shadow:0 2px 0 rgba(255,255,255,.55)}
+.hero .brush{display:block;width:200px;height:16px;margin:8px auto 0;opacity:.85}
+.hero .sub{letter-spacing:.42em;margin-top:12px;font-size:13px}
+.hero .quote{margin:20px auto 0;max-width:390px;font-size:14.5px;line-height:2.2;color:var(--ink2);
+  border:none;padding:16px 6px 0}
+.hero .quote::before{content:"";display:block;height:1px;margin:0 auto 14px;
+  background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hero-seal{position:absolute;right:8px;top:26px;width:50px;height:50px;border:1.5px solid rgba(156,42,34,.6);
+  color:var(--red);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1.2;
+  writing-mode:vertical-rl;letter-spacing:.12em;transform:rotate(5deg);opacity:.9;border-radius:2px}
+.sec{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.sec i{width:3px;height:15px;background:var(--red);display:block;flex:0 0 auto}
+.sec h3{margin:0;font-size:16px;letter-spacing:.2em}
+.sec em{margin-left:auto;font-style:normal;font-size:11px;color:var(--ink2);letter-spacing:.16em}
+
+/* 入场：原片视频（画面与音轨与用户提供的入场动效一致） */
+#intro{position:fixed;inset:0;z-index:300;background:#821410;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;touch-action:none}
+body.intro-open{overflow:hidden}
+#intro.gone{display:none}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#821410}
+.intro-cta{position:relative;z-index:4;padding:0 20px calc(26px + env(safe-area-inset-bottom));text-align:center}
+.intro-play{display:inline-flex;flex-direction:column;align-items:center;gap:4px;
+  background:linear-gradient(135deg,#f2cf79,#d9a441);color:#6a0d0b;border:1px solid #d9a441;border-radius:12px;
+  padding:13px 34px;font-family:var(--kai);font-size:16px;font-weight:700;letter-spacing:.25em;cursor:pointer;
+  box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.intro-play span{font-size:11px;font-weight:400;letter-spacing:.35em;opacity:.75}
+.intro-play:active{transform:scale(.97)}
+.intro-enter2{background:linear-gradient(135deg,#f2cf79,#d9a441);color:#6a0d0b;border:1px solid #d9a441;
+  border-radius:12px;padding:14px 40px;font-family:var(--kai);font-size:16px;font-weight:700;letter-spacing:.4em;
+  cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.intro-enter2:active{transform:scale(.97)}
+.intro-enter2[hidden]{display:none}
+.intro-skip{position:absolute;top:16px;right:18px;z-index:5;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.35);
+  color:rgba(255,255,255,.8);font-family:var(--kai);font-size:12px;letter-spacing:.2em;padding:6px 14px;border-radius:2px;cursor:pointer}
+#intro.leaving{animation:introOut .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes introOut{to{opacity:0;transform:scale(1.06)}}
+
+/* 护照徽章墙 */
+/* ===== 完成点位：徽章点亮弹层 ===== */
+#badgePop{position:fixed;inset:0;z-index:170;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(62% 52% at 50% 46%,rgba(126,34,26,.6),rgba(8,6,5,.88) 72%);cursor:pointer}
+#badgePop.open{display:flex}
+#badgePop .bp{width:min(330px,86vw);text-align:center;color:#f7e6c4;position:relative;
+  background:linear-gradient(165deg,rgba(90,26,21,.97),rgba(43,12,10,.97));
+  border:1px solid #6d2a23;border-radius:6px;padding:26px 22px 22px;
+  box-shadow:0 30px 70px -24px rgba(0,0,0,.92);animation:bpIn .55s cubic-bezier(.2,1.4,.4,1)}
+#badgePop .bp::after{content:"";position:absolute;inset:7px;border:1px solid rgba(201,168,106,.3);pointer-events:none}
+#badgePop .bp-ring{width:152px;height:152px;margin:0 auto;border-radius:50%;position:relative;
+  background:radial-gradient(circle,rgba(240,220,180,.24),transparent 66%);
+  display:flex;align-items:center;justify-content:center}
+#badgePop .bp-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;
+  border:1px dashed rgba(240,220,180,.46);animation:bpSpin 9s linear infinite}
+#badgePop .bp-ring img{width:118px;height:118px;border-radius:50%;display:block;
+  box-shadow:0 10px 26px rgba(0,0,0,.62),0 0 0 2px rgba(240,220,180,.5)}
+#badgePop .bp-k{margin-top:15px;font-size:12px;letter-spacing:.42em;color:#f0dcb4}
+#badgePop .bp-n{margin-top:9px;font-size:19px;letter-spacing:.08em;color:#fdf6e8}
+#badgePop .bp-d{margin-top:8px;font-size:11.5px;line-height:1.85;color:rgba(247,230,196,.66);letter-spacing:.04em}
+#badgePop .bp-b{margin-top:16px}
+@keyframes bpIn{0%{opacity:0;transform:translateY(16px) scale(.86)}100%{opacity:1;transform:none}}
+@keyframes bpSpin{to{transform:rotate(360deg)}}
+.badgewall{margin:18px 0 4px;padding:16px 12px 18px;position:relative;color:#f2e6d2;
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(210,120,80,.22),transparent 60%),
+    linear-gradient(165deg,#3b1310,#5a1a15 55%,#2b0c0a);
+  border:1px solid #6d2a23;border-radius:3px;box-shadow:0 18px 40px -28px rgba(60,10,8,.95)}
+.badgewall::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,168,106,.26);pointer-events:none}
+.badgewall .bw-head{display:flex;align-items:center;gap:10px;padding:0 4px 10px;border-bottom:1px solid rgba(201,168,106,.28)}
+.badgewall .bw-head h3{margin:0;font-size:15px;letter-spacing:.3em;color:#f0dcb4}
+.badgewall .bw-head span{margin-left:auto;font-size:11px;letter-spacing:.14em;color:rgba(240,220,180,.66)}
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:14px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:default;transition:.45s}
+.badge img{width:60px;height:60px;border-radius:50%;display:block;filter:grayscale(1) brightness(.55);
+  opacity:.5;transition:.45s;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.badge span{font-size:10px;line-height:1.35;color:rgba(240,220,180,.45);text-align:center;letter-spacing:.02em}
+.badge.on{cursor:pointer}
+.badge.on img{filter:none;opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 1px rgba(240,220,180,.35)}
+.badge.on span{color:#f0dcb4}
+.badge.on img{animation:badgeIn .7s cubic-bezier(.2,1.5,.45,1)}
+@keyframes badgeIn{0%{transform:scale(.4) rotate(-18deg);opacity:0}70%{transform:scale(1.08) rotate(3deg)}100%{transform:none;opacity:1}}
+.badgewall .bw-foot{margin-top:14px;font-size:11px;line-height:1.8;color:rgba(240,220,180,.6);text-align:center;letter-spacing:.08em}
+
+/* 信件 */
+#letterModal{position:fixed;inset:0;z-index:200;background:rgba(12,8,6,.9);display:none;
+  align-items:center;justify-content:center;padding:16px}
+#letterModal.open{display:flex}
+.letter{width:min(560px,100%);max-height:86vh;overflow:auto;position:relative;
+  background-color:#f8f2e3;
+  background-image:
+    radial-gradient(circle at 20% 10%,rgba(180,150,100,.10),transparent 55%),
+    linear-gradient(180deg,#fcf9f1,#f2ecdd);
+  border:1px solid #d9d0bd;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);padding:30px 26px 24px;border-radius:2px}
+.letter::before{content:"";position:absolute;inset:9px;border:1px solid rgba(156,42,34,.22);pointer-events:none}
+.letter h3{margin:0 0 4px;font-size:22px;letter-spacing:.3em;color:var(--red2);text-align:center;font-weight:400}
+.letter .lh-sub{text-align:center;font-size:11.5px;letter-spacing:.3em;color:var(--ink2);margin-bottom:18px}
+.letter p{font-size:15.5px;line-height:2.15;text-indent:2em;margin:0 0 10px;color:#2a2620}
+.letter p.lead{text-indent:0}
+.letter .sig{text-indent:0;text-align:right;margin-top:18px;font-size:15px;line-height:2}
+.letter .sig b{font-weight:400;font-size:17px;letter-spacing:.1em}
+.letter .l-seal{display:flex;margin:16px 4px 0 auto;width:46px;height:46px;border:2px solid rgba(156,42,34,.7);
+  border-radius:2px;color:var(--red);align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font-size:11px;letter-spacing:.1em;transform:rotate(-6deg);opacity:.85}
+.letter .letter-note{margin:18px 0 0;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(90,72,52,.55);
+  border-top:1px solid rgba(156,42,34,.14);padding-top:10px;text-indent:0}
+.letter-close{position:fixed;top:14px;right:16px;z-index:5;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);
+  color:#f4ead3;width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer}
+.letter-tip{text-align:center;font-size:11px;color:rgba(60,50,40,.55);margin-top:12px;letter-spacing:.18em}
+
+/* 徽章大图 */
+#badgeModal{position:fixed;inset:0;z-index:210;background:rgba(8,6,5,.9);display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}
+#badgeModal.open{display:flex}
+#badgeModal img{width:min(62vw,270px);height:min(62vw,270px);border-radius:50%;
+  box-shadow:0 24px 60px rgba(0,0,0,.7);animation:badgeIn .6s cubic-bezier(.2,1.4,.4,1)}
+#badgeModal .bt{color:#f4ead3;font-size:16px;letter-spacing:.26em}
+#badgeModal .bd{color:rgba(244,234,211,.7);font-size:12.5px;line-height:1.9;max-width:340px;text-align:center}
+
+/* VR 展品热区 */
+#vrSpots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vr-spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+  border:1px solid rgba(244,226,190,.85);background:rgba(122,22,16,.55);color:#f8ecd4;
+  font-size:11.5px;display:flex;align-items:center;justify-content:center;pointer-events:auto;
+  cursor:pointer;font-family:var(--kai);backdrop-filter:blur(2px);
+  box-shadow:0 0 0 5px rgba(244,226,190,.1),0 6px 16px rgba(0,0,0,.5)}
+.vr-spot::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  border:1px solid rgba(244,226,190,.4);animation:spotPulse 2.6s infinite}
+.vr-spot:active{transform:scale(.94)}
+@keyframes spotPulse{0%{transform:scale(.8);opacity:.7}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.vr-spot.hide{display:none}
+#spotPop{position:fixed;inset:0;z-index:150;background:rgba(8,6,5,.68);display:none;
+  align-items:center;justify-content:center;padding:16px}
+#spotPop.open{display:flex}
+.spot-disc{position:relative;width:min(430px,calc(100vw - 28px));height:min(600px,calc(100vh - 56px));border-radius:18px;
+  overflow:hidden;background:#f2ecdd;border:5px double #a8402f;
+  box-shadow:0 20px 52px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.5);
+  animation:discIn .42s cubic-bezier(.16,.9,.24,1)}
+@keyframes discIn{0%{opacity:0;transform:translateY(10px) scale(.94)}100%{opacity:1;transform:none}}
+.spot-disc .im{position:absolute;left:0;right:0;top:0;height:44%;overflow:hidden;background:#222}
+.spot-disc .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.6)}
+.spot-disc .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;
+  background:linear-gradient(180deg,transparent,rgba(242,236,221,.9));pointer-events:none}
+.spot-disc .tx{position:absolute;left:0;right:0;bottom:0;top:44%;padding:16px 24px 18px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;overflow:auto}
+.spot-disc h4{margin:0;font-size:17.5px;letter-spacing:.1em;color:var(--red2);font-weight:400;line-height:1.45;flex:0 0 auto}
+.spot-disc h4::after{content:"";display:block;width:56px;height:1px;margin:9px auto 0;background:rgba(168,64,47,.42)}
+.spot-disc p{margin:0;font-size:14.5px;line-height:1.95;color:#4b463d;flex:0 0 auto;text-align:justify}
+.spot-close{position:absolute;top:16px;right:16px;z-index:6;width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#f4ead3;font-size:16px;cursor:pointer}
+
+/* VR 工具条两行 */
+.vr-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;height:auto}
+.vr-tools button{height:40px;font-size:13px}
+.vr-shots{margin-bottom:9px}
+body.vr-open #toast{bottom:210px}
+.vr-footnote{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);font-size:10.5px;
+  letter-spacing:.22em;color:rgba(253,246,232,.55);pointer-events:none;white-space:nowrap}
+@media (max-width:390px){
+  .hero h1{font-size:38px}
+  .badge img{width:52px;height:52px}
+  .vr-footnote{bottom:112px}
+  .spot-disc p{font-size:13.5px}
+}
+
+/* ================= 地图页：红色主题皮肤 ================= */
+body.map-open{background:#5b0b09}
+body.map-open #app{max-width:min(1720px,96vw);padding:0}
+#page-map{position:relative;overflow:hidden;min-height:100vh;padding:0;border-radius:0;color:#f7e6c4;
+  background:
+    radial-gradient(120% 90% at 82% -12%,rgba(255,158,96,.26),transparent 55%),
+    radial-gradient(90% 80% at 0% 108%,rgba(0,0,0,.42),transparent 62%),
+    linear-gradient(135deg,#9a1813 0%,#7c110d 44%,#580907 100%);}
+.map-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.map-deco svg{width:100%;height:100%;display:block}
+.map-inner{position:relative;z-index:1;max-width:none;margin:0 auto;padding:24px 40px 26px;
+  min-height:100vh;display:flex;flex-direction:column}
+.mh-top{display:flex;align-items:flex-start;gap:12px}
+.mh-back{flex:0 0 auto;width:36px;height:36px;margin-top:4px;border-radius:50%;border:1px solid rgba(240,201,106,.55);
+  background:rgba(255,255,255,.06);color:#f3cf74;font-size:20px;line-height:1;cursor:pointer}
+.mh-back:active{transform:scale(.94)}
+.mh-kicker{font-size:12.5px;letter-spacing:4px;color:#f0c96a;opacity:.95}
+.mh-title{margin:8px 0 0;font-family:"Microsoft YaHei","PingFang SC","Heiti SC",sans-serif;
+  font-weight:900;font-size:clamp(30px,4.6vw,54px);line-height:1.12;letter-spacing:2px;
+  background:linear-gradient(180deg,#ffeeb4 0%,#f8d585 34%,#e6b552 66%,#c08f2c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #6d0d0a) drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.mh-rule{width:min(74%,420px);height:3px;margin:14px 0 0;border-radius:2px;
+  background:linear-gradient(90deg,rgba(240,201,106,0) 0%,#ffd98c 16%,#f7cf74 70%,rgba(240,201,106,0) 100%);
+  box-shadow:0 1px 0 rgba(0,0,0,.35),0 0 14px rgba(240,201,106,.45)}
+.mh-badge{flex:0 0 auto;width:96px;height:96px;margin-left:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.mh-badge svg{width:100%;height:100%}
+.mh-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:24px;margin-top:18px;
+  align-items:stretch;flex:0 1 auto;margin:auto 0}
+.map-card{position:relative;display:flex;flex-direction:column;background:
+    radial-gradient(120% 80% at 78% -10%,rgba(255,158,96,.2),transparent 58%),
+    linear-gradient(165deg,#751510,#580e0b 62%,#4a0b09);
+  border:1px solid rgba(233,190,110,.62);border-radius:18px;
+  padding:14px 16px 10px;box-shadow:0 22px 48px -22px rgba(0,0,0,.85)}
+.map-card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,168,106,.28);border-radius:12px;pointer-events:none}
+.mc-head{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;
+  letter-spacing:2px;color:#f0dcb4;position:relative;z-index:1}
+.mc-head b{font-weight:700;font-size:13px;letter-spacing:.06em;color:#e8c073}
+.map-card .mapwrap{margin:6px 0 2px;flex:1;min-height:0;display:flex}
+.map-card .mapwrap svg{width:100%;height:100%;display:block}
+.map-card .marker text{fill:#a8322d}
+.map-card .marker.done text{fill:#fdf6e8}
+.map-card .marker.sel .ring{opacity:.9;stroke-width:2.4;animation:none}
+.map-card .marker.sel .dot{stroke-width:3}
+.map-card .marker.sel{cursor:pointer}
+.map-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sel-panel{background:linear-gradient(180deg,rgba(126,20,15,.78),rgba(92,12,9,.66));
+  border:1px solid rgba(240,201,106,.45);border-radius:14px;padding:18px 20px;backdrop-filter:blur(6px);
+  box-shadow:0 18px 40px -26px #000}
+.sp-head{display:flex;align-items:center;gap:12px}
+.sp-q{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#e23b32;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;
+  box-shadow:0 8px 16px -6px rgba(226,59,50,.9)}
+.sp-head h3{margin:0;font-size:22px;line-height:1.2;color:#fff;letter-spacing:1px;
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-sub{font-size:12.5px;color:#f0c96a;margin-top:4px;letter-spacing:1px}
+.sp-state{flex:0 0 auto;margin-left:auto;align-self:center;padding:7px 15px;border-radius:20px;
+  border:1px solid rgba(240,201,106,.55);background:rgba(240,201,106,.12);color:#f3cf74;
+  font-size:12.5px;letter-spacing:1px;white-space:nowrap}
+.sp-state.done{background:rgba(240,201,106,.9);border-color:#f0c96a;color:#6a0d0b;font-weight:700}
+.sel-panel p{margin:12px 0 16px;font-size:13.5px;line-height:1.85;color:#f3ddba}
+.sp-actions{display:flex;gap:11px;flex-wrap:wrap}
+.sp-btn{flex:1;min-width:88px;padding:14px 12px;font-size:15px;border-radius:10px;border:1px solid rgba(240,201,106,.5);
+  background:rgba(255,255,255,.03);color:#f3cf74;font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;transition:.18s}
+.sp-btn:active{transform:scale(.97)}
+.sp-btn:disabled{opacity:.4;cursor:not-allowed}
+.sp-btn.solid{background:linear-gradient(135deg,#f2cf79,#d9a441);color:#6a0d0b;border-color:#d9a441;font-weight:700}
+.list-panel{background:rgba(90,12,9,.42);border:1px solid rgba(240,201,106,.32);border-radius:14px;padding:16px 18px 18px;
+  flex:1;display:flex;flex-direction:column;min-height:0}
+.lp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;
+  font-size:16px;font-weight:700;letter-spacing:2px;color:#f3cf74}
+.lp-head b{font-weight:400;font-size:12.5px;letter-spacing:0;color:#e8c9a0}
+.site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1;align-content:stretch}
+.pchip{min-width:0;padding:0 12px;font-size:13.5px;min-height:52px;display:flex;align-items:center;border-radius:9px;border:1px solid rgba(240,201,106,.32);
+  background:rgba(255,255,255,.04);color:#f3ddba;font-family:inherit;font-size:12.5px;letter-spacing:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:.18s}
+.pchip:hover{background:rgba(240,201,106,.14)}
+.pchip.sel{background:rgba(240,201,106,.24);border-color:#f0c96a;color:#fff}
+.pchip.done{color:#ffd9a0;border-color:rgba(240,201,106,.6);background:rgba(240,201,106,.10)}
+.lp-tip{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(240,201,106,.22);
+  font-size:11.5px;line-height:1.6;color:#e3c79a;letter-spacing:.3px;opacity:.9}
+.map-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;flex:0 0 auto}
+.mf-bar{flex:1;min-width:150px;height:8px;border-radius:6px;background:rgba(0,0,0,.34);overflow:hidden;
+  border:1px solid rgba(240,201,106,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.mf-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2cf79,#d9a441);transition:width .5s}
+.map-foot span{font-size:12.5px;letter-spacing:1px;color:#f0d9ab}
+.map-foot b{color:#fff}
+.mf-legend{opacity:.72;margin-left:auto}
+@media (max-width:1020px) and (min-width:821px){
+  .site-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .mh-grid{grid-template-columns:1fr}
+  .mh-title{font-size:clamp(28px,7vw,40px)}
+  .mh-badge{width:74px;height:74px}
+  .map-inner{padding:16px 12px 22px}
+  .site-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:390px){
+  .sp-head h3{font-size:18px}
+  .mh-kicker{letter-spacing:2px}
+  .sp-state{padding:5px 10px;font-size:11px}
+}
+
+/* ================= 全站红色主题 · 宽屏版 ================= */
+body{
+  background:
+    radial-gradient(120% 90% at 82% -12%,rgba(255,158,96,.26),transparent 55%),
+    radial-gradient(90% 80% at 0% 108%,rgba(0,0,0,.42),transparent 62%),
+    linear-gradient(135deg,#9a1813 0%,#7c110d 44%,#580907 100%);
+  background-attachment:fixed;
+  color:#f7e6c4;
+}
+body::after{opacity:.18}
+.page-deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.page-deco svg{width:100%;height:100%;display:block}
+
+#app{max-width:1180px;padding:0 24px 48px}
+body.map-open #app{max-width:min(1720px,96vw);padding:0}
+
+.topbar{
+  position:static;
+  background:none;
+  padding:16px 4px 8px;
+}
+.topbar h2{color:#f3cf74;font-weight:400}
+.back{background:rgba(255,255,255,.06);border-color:rgba(240,201,106,.55);color:#f3cf74}
+.foot{color:rgba(243,221,186,.8)}
+.card{background:rgba(252,250,244,.96);border-color:rgba(217,168,74,.55);border-radius:10px;color:var(--ink)}
+.btn.primary{
+  background:linear-gradient(135deg,#f2cf79,#d9a441);color:#6a0d0b;border-color:#d9a441;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.65)
+}
+.btn.ghost{background:rgba(252,250,244,.94);border-color:rgba(217,168,74,.7);color:#7a1d17}
+
+/* 首页 */
+.hero .kicker,.hero .sub,.hero .quote{color:#f3ddba}
+.hero h1{color:#ffe9b0;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hero .brush path{stroke:#f0c96a}
+.hero .quote::before{background:linear-gradient(90deg,transparent,rgba(240,201,106,.6),transparent)}
+.hero-seal{border-color:rgba(240,201,106,.65);color:#f3cf74}
+
+/* 入场：横屏满屏铺满；竖屏完整显示，用模糊原片填满上下 */
+#intro{--poster:url(__INTRO_POSTER__);background:#6a0d0a}
+#intro::before{content:"";position:absolute;inset:-40px;background:var(--poster) center/cover no-repeat;
+  filter:blur(26px) brightness(.5);z-index:0}
+.intro-video{object-fit:cover;z-index:1}
+@media (orientation:portrait){
+  .intro-video{object-fit:contain}
+}
+
+/* 点位页宽屏双栏 */
+@media (min-width:901px){
+  #page-site .site-hero{aspect-ratio:21/9;max-height:430px}
+  #page-site .site-hero h3{font-size:28px}
+  #page-site .site-hero .meta{font-size:13px}
+  #siteBody{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:18px;align-items:stretch}
+  #siteBody>.site-hero{grid-column:1/-1;margin-bottom:0}
+  #siteBody>.card{margin-bottom:0}
+  #siteBody>.card:nth-child(2){grid-column:1;grid-row:2}
+  #siteBody>.card:nth-child(3){grid-column:2;grid-row:2}
+  #siteBody>.card:nth-child(4){grid-column:1;grid-row:3}
+  #siteBody>.card:nth-child(5){grid-column:2;grid-row:3}
+  #siteBody>.sitenav{grid-column:1/-1;margin-top:0}
+}
+
+/* 首页宽屏 */
+@media (min-width:901px){
+  #page-home.active{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  #page-home.active>.hero{grid-column:1/-1}
+  #page-home.active>.card{margin-bottom:0}
+  #page-home.active>.card:nth-child(2){grid-column:1;grid-row:2}
+  #page-home.active>.card:nth-child(3){grid-column:2;grid-row:2}
+  #page-home.active>.card:nth-child(4){grid-column:1/-1;grid-row:3}
+  #page-home.active>.card:nth-child(4) .route{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  #page-home.active>.card:nth-child(4) .route li{border-bottom:none;border-left:1px dashed var(--line);padding:0 0 0 14px}
+  #page-home.active>.card:nth-child(4) .route li:first-child{border-left:none;padding-left:0}
+  #page-home.active>.foot{grid-column:1/-1;margin-top:2px}
+}
+
+/* 答题宽屏 */
+@media (min-width:901px){
+  #quizBody{max-width:1040px;margin:0 auto}
+  #quizBody>.card{padding:26px 28px}
+  #qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  #qlist .q{margin-bottom:0}
+  #btnSubmit{display:flex;max-width:420px;margin:18px auto 0}
+  #quizResult{margin-top:18px}
+}
+@media (min-width:1100px){
+  #qlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 护照宽屏：护照 + 徽章墙并排 */
+@media (min-width:901px){
+  #page-passport.active{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  #page-passport.active>.topbar{grid-column:1/-1}
+  #page-passport.active>.passport{grid-column:1;grid-row:2 / span 2;margin:0;color:var(--ink)}
+  #page-passport.active>.badgewall{grid-column:2;grid-row:2 / span 2;margin:0;color:#f2e6d2;
+    align-self:stretch;display:flex;flex-direction:column}
+  #page-passport.active>.badgewall .badge-grid{flex:1;align-content:space-evenly;gap:20px 6px;margin-top:16px}
+  #page-passport.active>.badgewall .badge img{width:76px;height:76px}
+  #page-passport.active>.badgewall .badge span{font-size:11.5px}
+  #page-passport.active>.actions{grid-column:1/-1;grid-row:4;margin-top:2px;display:flex;gap:12px}
+  #page-passport.active>.foot{grid-column:1/-1;margin-top:0}
+}
+
+/* 结业书宽屏：左侧表单/信件，右侧证书 */
+@media (min-width:901px){
+  #page-cert.active{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+  #page-cert.active>.topbar{grid-column:1/-1}
+  #page-cert.active>.cert-side{grid-column:1;grid-row:2}
+  #page-cert.active>.cert-side .card{margin-bottom:18px}
+  #page-cert.active>.cert-side .card:last-child{margin-bottom:0}
+  #page-cert.active>.cert-holder{grid-column:2;grid-row:2;margin:0}
+  #page-cert.active>#certPreview{grid-column:2;grid-row:2;margin:0}
+  #page-cert.active>#certTip{grid-column:2;grid-row:3;margin-top:8px}
+  #certHolder img{max-width:min(100%,520px)}
+}
+.cert-preview{
+  width:100%;max-width:520px;margin:0 auto;aspect-ratio:900/1240;
+  background:linear-gradient(160deg,#fbf4e3,#eee0c2);border:1px solid #d9c7a4;border-radius:10px;
+  box-shadow:0 16px 40px -24px rgba(20,8,6,.9);position:relative;
+  display:flex;align-items:center;justify-content:center;padding:34px;text-align:center
+}
+.cert-preview::before{content:"";position:absolute;inset:14px;border:2px solid rgba(168,50,45,.5);pointer-events:none}
+.cert-preview::after{content:"";position:absolute;inset:22px;border:1px solid rgba(168,50,45,.22);pointer-events:none}
+.cp-star{font-size:26px;color:#a8322d;line-height:1}
+.cp-title{margin-top:14px;font-size:26px;letter-spacing:.28em;color:#87241f}
+.cp-sub{margin-top:8px;font-size:11px;letter-spacing:.4em;color:#6b5a45}
+.cp-rule{width:120px;height:1px;margin:20px auto;background:rgba(217,199,164,.9)}
+.cert-preview p{margin:0;font-size:13px;line-height:2.1;color:#6b5a45}
+.cp-note{margin-top:26px;padding-top:14px;border-top:1px dashed rgba(168,50,45,.28);font-size:11px;letter-spacing:.2em;color:rgba(107,90,69,.75)}
+
+/* 关于宽屏 2×2 */
+@media (min-width:901px){
+  #page-about.active{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  #page-about.active>.topbar,#page-about.active>.foot{grid-column:1/-1}
+  #page-about.active>.card{margin-bottom:0}
+}
+
+@media (max-width:900px){
+  #app{max-width:640px;padding:0 14px 36px}
+  body.map-open #app{max-width:640px;padding:0}
+}
+@media (max-width:560px){
+  #page-home .actions .btn{font-size:14px;letter-spacing:.06em;padding:12px 6px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 入场（原片：红色主题入场动效，含原音效） ================= -->
+<div id="intro" aria-hidden="true">
+  <video id="introVideo" class="intro-video" src="__INTRO_VIDEO__" poster="__INTRO_POSTER__"
+         playsinline webkit-playsinline preload="metadata"></video>
+  <div class="intro-cta" id="introCta">
+    <button id="introEnter" class="intro-play" onclick="startJourney()">背 上 行 囊<span>点 击 播 放 入 场 影 片</span></button>
+  </div>
+  <button class="intro-skip" onclick="enterApp(true)">跳过 ›</button>
+</div>
+
+<div class="page-deco" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path d="M-40 60 C220 -30 430 80 660 10 C880 -56 1030 30 1240 -30 L1240 150 C1020 220 900 120 700 180 C470 250 260 140 -40 250 Z" fill="#ff9a63" opacity=".10"/>
+    <path d="M1240 210 C1000 300 860 190 680 250 C470 320 240 220 -40 330 L-40 470 C240 360 470 460 690 390 C900 325 1040 430 1240 350 Z" fill="#c22018" opacity=".14"/>
+    <path d="M-40 640 C180 700 320 620 520 660 C720 700 900 640 1240 700 L1240 800 L-40 800 Z" fill="#3d0706" opacity=".42"/>
+    <path d="M-40 706 h40 v-18 h22 v18 h34 v-26 h22 v26 h40 v-18 h22 v18 h34 v-26 h22 v26 h44 v-18 h22 v18 h40 v-26 h22 v26 h40 v-18 h22 v18 h38 v-26 h22 v26 h40 v-18 h22 v18 h40 v-26 h22 v26 h40 v-18 h22 v18 h38 v-26 h22 v26 h40 v-18 h22 v18 h48 V820 H-40 Z" fill="#3d0706" opacity=".42"/>
+    <g stroke="#f0c96a" stroke-width="1.4" fill="none" opacity=".10">
+      <path d="M60 40 C120 10 190 30 210 70 C230 108 190 140 150 132 C120 126 110 96 130 78"/>
+      <path d="M1040 70 C1090 40 1150 60 1160 96 C1170 130 1130 156 1100 146"/>
+    </g>
+  </svg>
+</div>
+
+<div id="app">
+
+  <!-- ================= 首页 ================= -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-seal">新旅足迹</div>
+      <div class="kicker">一 九 三 五 — 二 〇 二 六</div>
+      <h1>新旅足迹</h1>
+      <svg class="brush" viewBox="0 0 220 18" aria-hidden="true">
+        <path d="M4 12 C 56 4, 96 15, 130 8 S 190 4, 216 9" fill="none" stroke="#9c2a22" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      </svg>
+      <div class="sub">淮 安 红 色 研 学 护 照</div>
+      <p class="quote">一九三五年，淮安新安小学的一群孩子背起行囊，<br>用脚步丈量了半个中国。<br>今天，换你出发。</p>
+    </div>
+
+    <div class="card">
+      <div class="progress">
+        <span class="small muted">研学进度</span>
+        <div class="bar"><i id="homeBar"></i></div>
+        <span class="small" id="homePct">0%</span>
+      </div>
+      <div class="kpi">
+        <div><b id="kpiVisit">0</b><span>已到达</span></div>
+        <div><b id="kpiSeal">0</b><span>已完成</span></div>
+        <div><b id="kpiScore">0</b><span>薪火值</span></div>
+      </div>
+      <div class="actions" style="margin-top:6px;display:flex;gap:10px">
+        <button class="btn primary" style="flex:1" onclick="go('map')">进入研学地图</button>
+        <button class="btn ghost" style="flex:1" onclick="go('passport')">我的护照</button>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn ghost block" onclick="goBadges()">徽 章 墙</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:15px;letter-spacing:2px">十二处点位 · 十二段实景</h3>
+      <p class="small muted" style="margin:0;line-height:2">
+        每个点位都配有现场实拍的多视角 VR 实景。进入点位后，先看实景、再答三题，
+        最后在 VR 里拍一张留影存入护照——三件事做完，才算真正「到过」。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:15px;letter-spacing:2px">推荐路线</h3>
+      <ul class="route">
+        <li><span class="dot">半</span><span><b>半日线 · 运河边的少年</b><br>周恩来童年读书旧址 → 苏皖边区政府旧址 → 周恩来故居 → 周恩来纪念馆</span></li>
+        <li><span class="dot">一</span><span><b>一日线 · 从淮安到华中</b><br>关天培祠 → 新安旅行团纪念馆 → 华中分局旧址 → 车桥战役烈士陵园</span></li>
+        <li><span class="dot">远</span><span><b>远郊线 · 铁军与丰碑</b><br>刘老庄八十二烈士陵园 → 涟水保卫战纪念馆 → 黄花塘新四军军部纪念馆</span></li>
+      </ul>
+    </div>
+
+    <div class="foot">本应用为思政研学实践作品 · 内容据公开史料与现场实拍整理<br>史料以各纪念馆官方公布为准</div>
+  </section>
+
+  <!-- ================= 地图 ================= -->
+  <section class="page" id="page-map">
+    <div class="map-deco" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="rbA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff9a63" stop-opacity=".30"/>
+            <stop offset=".55" stop-color="#e24b32" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#b01a16" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="rbB" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb07a" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#c22018" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-40 60 C220 -30 430 80 660 10 C880 -56 1030 30 1240 -30 L1240 150 C1020 220 900 120 700 180 C470 250 260 140 -40 250 Z" fill="url(#rbA)"/>
+        <path d="M1240 210 C1000 300 860 190 680 250 C470 320 240 220 -40 330 L-40 470 C240 360 470 460 690 390 C900 325 1040 430 1240 350 Z" fill="url(#rbB)"/>
+        <path d="M-40 640 C180 700 320 620 520 660 C720 700 900 640 1240 700 L1240 800 L-40 800 Z" fill="#3d0706" opacity=".5"/>
+        <path d="M-40 706 h40 v-18 h22 v18 h34 v-26 h22 v26 h40 v-18 h22 v18 h34 v-26 h22 v26 h44 v-18 h22 v18 h40 v-26 h22 v26 h40 v-18 h22 v18 h38 v-26 h22 v26 h40 v-18 h22 v18 h40 v-26 h22 v26 h40 v-18 h22 v18 h38 v-26 h22 v26 h40 v-18 h22 v18 h48 V820 H-40 Z" fill="#3d0706" opacity=".5"/>
+        <g stroke="#f0c96a" stroke-width="1.4" fill="none" opacity=".15">
+          <path d="M60 40 C120 10 190 30 210 70 C230 108 190 140 150 132 C120 126 110 96 130 78"/>
+          <path d="M1040 70 C1090 40 1150 60 1160 96 C1170 130 1130 156 1100 146"/>
+          <path d="M80 250 C130 220 190 240 200 278 C208 308 176 332 148 322"/>
+          <path d="M260 90 C286 68 322 74 330 98 C337 119 320 137 300 132"/>
+          <path d="M940 210 C910 190 874 198 868 222 C862 244 880 260 899 253"/>
+        </g>
+        <g fill="#2d0504" opacity=".5">
+          <path d="M316 748 h72 v-92 h-72 Z"/>
+          <path d="M308 656 h88 v-14 h-88 Z"/>
+          <path d="M308 642 v-12 h10 v12 h11 v-12 h10 v12 h11 v-12 h10 v12 h11 v-12 h10 v12 h11 v-12 h10 v12 Z"/>
+          <path d="M340 748 v-42 a11 11 0 0 1 22 0 v42 Z" fill="#7c110d"/>
+          <path d="M846 748 h72 v-74 h-72 Z"/>
+          <path d="M838 674 h88 v-13 h-88 Z"/>
+          <path d="M838 661 v-11 h10 v11 h11 v-11 h10 v11 h11 v-11 h10 v11 h11 v-11 h10 v11 h11 v-11 h10 v11 Z"/>
+          <path d="M870 748 v-34 a11 11 0 0 1 22 0 v34 Z" fill="#7c110d"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="map-inner">
+      <div class="mh-top">
+        <button class="mh-back" onclick="go('home')" aria-label="返回">‹</button>
+        <div>
+          <div class="mh-kicker">淮安红色研学地图</div>
+          <h1 class="mh-title">百年红色印记<br>千年运河文化</h1>
+        </div>
+        <div class="mh-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="emBg" cx="50%" cy="36%" r="72%">
+                <stop offset="0" stop-color="#b3211a"/>
+                <stop offset="1" stop-color="#6d0d0a"/>
+              </radialGradient>
+              <linearGradient id="emGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffeeb4"/>
+                <stop offset=".5" stop-color="#f0c96a"/>
+                <stop offset="1" stop-color="#b8860b"/>
+              </linearGradient>
+              <path id="emArc" d="M17 60 A43 43 0 0 1 103 60"/>
+            </defs>
+            <circle cx="60" cy="60" r="57" fill="url(#emBg)" stroke="url(#emGold)" stroke-width="3"/>
+            <circle cx="60" cy="60" r="50.5" fill="none" stroke="url(#emGold)" stroke-width="1.1" opacity=".85"/>
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#f0c96a" stroke-width=".6" opacity=".35"/>
+            <text font-size="8.4" fill="#ffe6ae" letter-spacing="2.2" font-weight="700">
+              <textPath href="#emArc" startOffset="50%" text-anchor="middle">红色研学在淮安</textPath>
+            </text>
+            <path d="M60 33 l4.4 10.2 11 .9 -8.4 7.2 2.6 10.8 -9.6 -5.7 -9.6 5.7 2.6 -10.8 -8.4 -7.2 11 -.9 Z" fill="url(#emGold)"/>
+            <path d="M28 83 l10-14 8 9 6-11 7 9 5-6 10 13 Z" fill="#cdb98f" opacity=".92"/>
+            <path d="M28 83 q16 4 32 2 t32-2" fill="none" stroke="#8fb9c4" stroke-width="2" opacity=".85"/>
+            <text x="60" y="97.5" text-anchor="middle" font-size="6.8" fill="#ffe6ae" letter-spacing="1.6">1935—2026</text>
+            <path d="M23 73 q-6 -7 -1 -13" fill="none" stroke="#f0c96a" stroke-width="1.3" opacity=".5"/>
+            <path d="M97 73 q6 -7 1 -13" fill="none" stroke="#f0c96a" stroke-width="1.3" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="mh-rule"></div>
+
+      <div class="mh-grid">
+        <div class="map-card">
+          <div class="mc-head"><span>淮安红色研学地图</span><b id="mapPct">0/12</b></div>
+          <div class="mapwrap">
+      <svg viewBox="238 126 632 560" id="mapSvg" aria-label="淮安红色点位地图">
+        <defs>
+          <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b0261d"/>
+            <stop offset="1" stop-color="#8c1712"/>
+          </linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4f0f0c"/>
+            <stop offset="1" stop-color="#3c0a08"/>
+          </linearGradient>
+          <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="9" stroke="#f0c96a" stroke-width=".7" opacity=".14"/>
+          </pattern>
+          <pattern id="waves" width="34" height="13" patternUnits="userSpaceOnUse">
+            <path d="M0 7 q8.5 -6 17 0 t17 0" fill="none" stroke="#c98f4e" stroke-width="1" opacity=".5"/>
+          </pattern>
+          <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+
+        <path d="M262 330 C258 250,330 178,430 158 C540 136,660 138,748 182 C812 214,828 296,812 372 C800 440,818 512,748 580 C676 648,566 668,470 654 C396 643,330 668,292 614 C258 566,272 500,264 446 C258 402,264 360,262 330 Z"
+              fill="url(#land)" stroke="#e8c073" stroke-width="3" filter="url(#rough)"/>
+        <path d="M262 330 C258 250,330 178,430 158 C540 136,660 138,748 182 C812 214,828 296,812 372 C800 440,818 512,748 580 C676 648,566 668,470 654 C396 643,330 668,292 614 C258 566,272 500,264 446 C258 402,264 360,262 330 Z"
+              fill="url(#hatch)" stroke="none" filter="url(#rough)"/>
+
+        <g stroke="#e8c073" stroke-width="1" stroke-dasharray="5 7" fill="none" opacity=".45">
+          <path d="M470 250 C520 300,556 344,600 424"/>
+          <path d="M642 292 C690 356,706 424,694 512"/>
+          <path d="M330 300 C360 360,360 420,352 470"/>
+          <path d="M430 520 C500 540,560 552,620 560"/>
+        </g>
+
+        <path d="M300 316 C338 300,382 312,392 352 C402 394,376 426,340 428 C304 430,282 402,286 366 C288 342,290 324,300 316 Z"
+              fill="url(#lake)" stroke="#e8c073" stroke-width="1.8"/>
+        <path d="M300 316 C338 300,382 312,392 352 C402 394,376 426,340 428 C304 430,282 402,286 366 C288 342,290 324,300 316 Z"
+              fill="url(#waves)" stroke="none"/>
+        <text x="340" y="380" font-size="15" fill="#f0dcb4" text-anchor="middle" font-family="inherit">洪泽湖</text>
+
+        <path d="M512 150 C528 240,548 320,600 400 C648 474,646 552,616 648"
+              fill="none" stroke="#c98f4e" stroke-width="8" opacity=".55" stroke-linecap="round"/>
+        <path d="M512 150 C528 240,548 320,600 400 C648 474,646 552,616 648"
+              fill="none" stroke="#f0dcb4" stroke-width="2.4" opacity=".95" stroke-linecap="round"/>
+        <text x="612" y="300" font-size="12" fill="#e8c073" transform="rotate(62 612 300)" font-family="inherit">京杭大运河</text>
+
+        <g font-family="inherit" font-size="18" fill="#f0dcb4" text-anchor="middle" opacity=".95">
+          <text x="600" y="178">淮阴区</text>
+          <text x="748" y="172">涟水县</text>
+          <text x="700" y="322">淮安区</text>
+          <text x="470" y="300">清江浦区</text>
+          <text x="366" y="270">洪泽区</text>
+          <text x="352" y="556">盱眙县</text>
+          <text x="622" y="596">金湖县</text>
+        </g>
+
+        <g transform="translate(818,176)" opacity=".9">
+          <circle r="26" fill="rgba(74,11,9,.5)" stroke="#e8c073" stroke-width="1.2"/>
+          <path d="M0 -18 L7 6 L0 2 L-7 6 Z" fill="#e8c073"/>
+          <text y="-31" font-size="12" text-anchor="middle" fill="#f0dcb4" font-family="inherit">北</text>
+        </g>
+
+        <g id="markers"></g>
+      </svg>
+          </div>
+        </div>
+
+        <div class="map-side">
+          <div class="sel-panel">
+            <div class="sp-head">
+              <span class="sp-q">?</span>
+              <div style="min-width:0">
+                <h3 id="selTitle">请选择研学点位</h3>
+                <div class="sp-sub" id="selSub">淮安 · 12 处红色点位</div>
+              </div>
+              <span class="sp-state" id="selState">未选择</span>
+            </div>
+            <p id="selDesc">点击地图上的编号圆点，或点击下方的地点名称来选择点位。完成「答题」与「VR 留影」后，该点位变为红点。</p>
+            <div class="sp-actions">
+              <button id="selQuiz" class="sp-btn" disabled onclick="if(selSite)openQuiz(selSite.id)">答题</button>
+              <button id="selVR" class="sp-btn" disabled onclick="if(selSite)openVR(selSite.id,0)">VR 留影</button>
+              <button id="selOpen" class="sp-btn solid" disabled onclick="if(selSite)openSite(selSite.id)">进入点位</button>
+            </div>
+          </div>
+
+          <div class="list-panel">
+            <div class="lp-head"><span>研学点位</span><b>共 12 处</b></div>
+            <div class="site-grid" id="chips"></div>
+            <div class="lp-tip">两项都完成后自动盖章，集满 12 枚可写「青年学习结业书」。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-foot">
+        <div class="mf-bar"><i id="mapBar"></i></div>
+        <span>已完成 <b id="mapDone">0</b>/12</span>
+        <span class="mf-legend">红点为已完成（答题 + VR 留影）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 点位详情 ================= -->
+  <section class="page" id="page-site">
+    <div class="topbar">
+      <div class="back" onclick="go('map')">‹</div>
+      <h2 id="siteTitle">点位</h2>
+    </div>
+    <div id="siteBody"></div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section class="page" id="page-quiz">
+    <div class="topbar">
+      <div class="back" onclick="backToSite()">‹</div>
+      <h2>点位闯关</h2>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <!-- ================= 护照 ================= -->
+  <section class="page" id="page-passport">
+    <div class="topbar">
+      <div class="back" onclick="go('home')">‹</div>
+      <h2>我的研学护照</h2>
+    </div>
+    <div class="passport">
+      <div class="head">
+        <h3>新 旅 护 照</h3>
+        <div id="passportName">持照人 · 未署名</div>
+      </div>
+      <div class="sealgrid" id="sealgrid"></div>
+    </div>
+
+    <div class="badgewall" id="badgewall">
+      <div class="bw-head"><h3>徽 章 墙</h3><span id="badgeCount">0 / 12</span></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div class="bw-foot">每完成一处点位，点亮一枚纪念徽章。集满十二枚，可写结业书。</div>
+    </div>
+
+    <div class="actions" style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn primary" style="flex:1" onclick="go('cert')">写结业书</button>
+      <button class="btn ghost" style="flex:1" onclick="openLetter()">总理的信</button>
+    </div>
+    <div class="foot">集齐 12 处「答题 + VR 留影」，可生成「青年学习结业书」</div>
+  </section>
+
+  <!-- ================= 证书 ================= -->
+  <section class="page" id="page-cert">
+    <div class="topbar">
+      <div class="back" onclick="go('passport')">‹</div>
+      <h2>青年学习结业书</h2>
+    </div>
+    <div class="cert-side">
+      <div class="card">
+        <p class="small muted" style="margin:0 0 10px">填写你的名字，生成专属研学结业书。</p>
+        <input type="text" id="nameInput" maxlength="12" placeholder="请输入姓名（12 字以内）">
+        <div class="actions" style="margin-top:12px">
+          <button class="btn primary" onclick="genCert()">生成结业书</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec"><i></i><h3>总理的一封信</h3></div>
+        <p class="small muted" style="margin:0 0 10px;line-height:1.9">结业时，展读这封写在淮安的信。</p>
+        <button class="btn ghost block" onclick="openLetter()">展 信</button>
+      </div>
+    </div>
+    <div class="cert-holder" id="certHolder"></div>
+    <div class="cert-preview" id="certPreview">
+      <div class="cp-inner">
+        <div class="cp-star">★</div>
+        <div class="cp-title">青年学习结业书</div>
+        <div class="cp-sub">淮 安 红 色 研 学 护 照</div>
+        <div class="cp-rule"></div>
+        <p>填写姓名并点击「生成结业书」<br>即可在此生成你的专属证书</p>
+        <div class="cp-note">十二枚点位印章将在此处落印</div>
+      </div>
+    </div>
+    <div id="certTip" class="foot" style="display:none">长按图片可保存到相册</div>
+  </section>
+
+  <!-- ================= 关于 ================= -->
+  <section class="page" id="page-about">
+    <div class="topbar">
+      <div class="back" onclick="go('home')">‹</div>
+      <h2>关于</h2>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">新旅足迹 · 淮安</h3>
+      <p class="small muted" style="line-height:2">
+        一款面向高校学生的红色研学打卡应用。以 1935 年从淮安出发的「新安旅行团」为叙事主线，
+        串联淮安 12 处红色点位。每个点位提供现场实拍的 VR 实景漫游，用「看实景 → 答三题 → 拍留影」
+        完成一次可记录的研学。
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15px">使用说明</h3>
+      <p class="small muted" style="line-height:2">
+        1. 进入点位，先点「进入 VR 实景」环视现场，可拖动、缩放、切换视角；<br>
+        2. 画面里的圆形标记是「展品」，点开可看二级图文介绍；<br>
+        3. 在 VR 中点「拍摄」，把当前视角存为自己的留影；<br>
+        4. 完成 3 道题，答对 2 题；<br>
+        5. 两项都完成后自动盖上一枚印章，并点亮一枚徽章；<br>
+        6. 集齐 12 处，生成「青年学习结业书」，并展读总理的一封信。
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15px">素材说明</h3>
+      <p class="small muted" style="line-height:2">
+        VR 实景为各点位现貌照片，37 张逐张登记来源，未使用 AI 生成图；
+        徽章 12 枚按点位顺序编号，作为结业徽章墙使用。详见项目文档《素材来源清单》。
+      </p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:15px">演示与重置</h3>
+      <p class="small muted" style="line-height:2">演示环境可一键完成全部点位，便于录屏与答辩展示。</p>
+      <div class="actions" style="margin-top:10px;display:flex;gap:10px">
+        <button class="btn ghost" style="flex:1" onclick="replayIntro()">重看入场</button>
+        <button class="btn ghost" style="flex:1" onclick="demoFill()">一键演示</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn ghost block" onclick="resetAll()">重置进度</button>
+      </div>
+    </div>
+    <div class="foot">史料来源：各纪念馆公开资料、地方志<br>本作品为思政研学实践用途</div>
+  </section>
+
+  <!-- ================= VR 全屏 ================= -->
+  <div id="vrModal" aria-hidden="true">
+    <div id="vrStage">
+      <canvas id="vrCanvas"></canvas>
+      <div id="vrSpots"></div>
+      <div class="vr-hud">
+        <div class="row vr-top">
+          <div class="vr-title" id="vrTitle">点位实景<small id="vrSub">拖动环视 · 双指缩放</small></div>
+          <button class="vr-x" onclick="closeVR()">✕</button>
+        </div>
+        <div class="vr-compass" id="vrCompass">视角 1 / 3</div>
+        <div class="row vr-bottom">
+          <div class="vr-shots" id="vrShots"></div>
+          <div class="vr-tools">
+            <button onclick="vrZoom(1)">＋</button>
+            <button onclick="vrZoom(-1)">－</button>
+            <button id="vrAutoBtn" onclick="vrToggleAuto()">巡游</button>
+            <button id="vrGyroBtn" onclick="vrGyro()">陀螺仪</button>
+            <button onclick="openSpot(0)">文 物</button>
+            <button class="shoot" onclick="vrShoot()">📷 拍摄</button>
+          </div>
+        </div>
+      </div>
+      <div class="vr-footnote" id="vrFoot">现 貌 实 景 · 点 圆 点 看 展 品</div>
+      <div class="vr-hint" id="vrHint">左右拖动 · 环视实景</div>
+      <div class="vr-flash" id="vrFlash"></div>
+      <div class="vr-toast" id="vrToast">已存入护照</div>
+    </div>
+  </div>
+
+  <!-- ================= 展品二级页 ================= -->
+  <div id="spotPop" onclick="if(event.target===this)closeSpot()">
+    <button class="spot-close" onclick="closeSpot()">✕</button>
+    <div class="spot-disc">
+      <div class="im"><img id="spotImg" alt="展品特写"></div>
+      <div class="tx"><h4 id="spotTitle"></h4><p id="spotText"></p></div>
+    </div>
+  </div>
+
+  <!-- ================= 徽章大图 ================= -->
+  <div id="badgeModal" onclick="if(event.target===this)closeBadge()">
+    <img id="badgeBig" alt="徽章">
+    <div class="bt" id="badgeName"></div>
+    <div class="bd" id="badgeDesc"></div>
+  </div>
+
+  <!-- ================= 总理的一封信 ================= -->
+  <div id="letterModal">
+    <button class="letter-close" onclick="closeLetter()">✕</button>
+    <div class="letter">
+      <h3>总理的一封信</h3>
+      <div class="lh-sub">写 于 淮 安</div>
+      <div id="letterBody"></div>
+      <div class="sig"><b>周恩来</b><br>写于淮安</div>
+      <div class="l-seal">周恩来</div>
+      <div class="letter-note">本文为研学课程拟作，非历史文献</div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* =========================================================
+   实景照片数据（构建时注入，形如 {id:[dataURL,...]}）
+   ========================================================= */
+var PHOTO_DATA = __PHOTOS__;
+
+/* 徽章数据（构建时注入，形如 {id:dataURL}） */
+var BADGE_DATA = __BADGES__;
+
+/* 展品热区：每个点位 3 个视角，各 1 件展品；x/y 为画面归一化坐标 */
+var SPOTS = {
+  zel: [
+    [{x:.71,y:.55,t:'桃花垠与湖心岛',d:'纪念馆坐落在淮安北门外的桃花垠，馆区约 40 万平方米，七成是水面，由纪念岛、三个人工湖和环湖绿地组成。主馆、附馆、铜像广场与仿西花厅沿南北中轴线依次展开，远看像一座浮在水上的纪念园。馆名由邓小平题写，1992 年建成开放，现为全国爱国主义教育示范基地、国家一级博物馆。'}],
+    [{x:.50,y:.45,t:'主馆正面',d:'主馆高 26 米，与南京中山陵、雨花台烈士纪念馆属同一等级高度。外观方形基台、四坡顶，内部呈八角；四根花岗岩石柱，寓意周恩来生前四次提出实现「四个现代化」的设想。底层为影视厅，二层是瞻仰大厅，三层观景台可俯瞰整个馆区与水面，附馆则是《人民总理周恩来》生平陈列。馆区七成是水面，主馆与附馆之间以长廊相连。'}],
+    [{x:.50,y:.42,t:'瞻仰大厅',d:'沿南侧 51 级台阶拾级而上便是瞻仰大厅。51 级台阶，对应 1949 年新中国成立时周恩来 51 岁出任总理，此后他一当总理就是 26 年。厅内正中安放汉白玉坐像，四周墙面是表现他生平重大时刻的浮雕，顶部天光落下，把整座厅照得很静。来的人多半会在像前站一会儿，很少说话。'}],
+    [{x:.50,y:.45,t:'汉白玉坐像',d:'坐像由汉白玉雕成，连基座高 4.7 米，取周恩来晚年的形象——目光平视前方，神态安详，是国内较大的周恩来全身坐姿塑像。蓝色天棚把天光引到像前，四周以鲜花、盆景簇拥。每年 3 月 5 日总理诞辰、1 月 8 日逝世纪念日，都会有人从淮安的巷子里走来，在像前放上一束花。像前的鲜花与盆景，由馆区工作人员每日更换。'}]
+  ],
+  guju: [
+    [{x:.50,y:.42,t:'故居门楼',d:'驸马巷 7 号，青砖小瓦的门楼并不起眼，门匾「周恩来同志故居」由邓小平题写。1898 年 3 月 5 日，周恩来出生在这座院子里，在这里长到 12 岁，北上求学后便再没回过淮安。故居是典型的明清苏北民居，也是淮安全城最安静的一处纪念地——巷子窄，大巴进不来，来的人多是步行。'}],
+    [{x:.40,y:.52,t:'诞生房与外院',d:'故居由东、西两个相连的宅院组成，占地约 1987 平方米，共有大小房屋 32 间。东院是周恩来出生和童年生活的地方，诞生房、童年读书房、主堂屋、嗣母与乳母住房、厨房都按原状陈列；西院设有周恩来家世家风、周恩来与家乡等图片展，后院还有周恩来墨迹碑廊。屋里陈设简朴，桌案、木床、灯盏都是苏北普通人家的样子。'}],
+    [{x:.55,y:.52,t:'后院与水井',d:'后院保留着水井、菜地与一棵榆树。周恩来童年就在这儿汲水、浇菜，跟着嗣母陈氏认字读书。生母万氏、嗣母陈氏、乳母蒋江氏三位母亲对他的影响，他后来多次提起。院中的水井至今还在，井栏被绳索磨出的痕迹清晰可辨。1961 年他陪外宾到淮安，说过自己是吃淮安井水长大的。院墙外的驸马巷，如今仍是淮安城里一条普通小巷。'}]
+  ],
+  dushu: [
+    [{x:.50,y:.45,t:'读书处门额',d:'旧址在清江浦区漕运西路 174 号，紧挨里运河。1904 年，六岁的周恩来随家人从淮安定居清江浦，先寄住外祖父家，后租下这处院落，在附近的陈家花园私塾读了四年书。门额「周恩来童年读书处」点明身份。这四年正是他启蒙的年纪——在这里读经史，也开始接触新学书报。里运河上的船影与码头旧事，是他少年记忆的一部分。'}],
+    [{x:.52,y:.50,t:'陈家花园私塾',d:'私塾馆复原了当年的课桌与书案，窗外是一方小院。少年周恩来在这里读《三字经》《论语》，也读当时新式的书报。旧址由陈家花园私塾馆、周恩来童年故居和「一品梅」活动室三部分组成，另有童年周恩来在清江浦等主题展厅。门前广场立着汉白玉浮雕墙，刻的是那句「为中华之崛起而读书」。浮雕墙前常有人停下拍照，这句话也成了给学生的临别赠言。'}],
+    [{x:.55,y:.55,t:'一品梅',d:'后院这株腊梅相传为周恩来童年亲手浇培，树龄已逾百年，每年腊月照旧开花。淮安人叫它「一品梅」，取的是「官居一品、德至一品、人至一品」的意思——腊梅耐寒、不争春色，正合当地人对这位游子的想象。院中另设有「一品梅」活动室，讲周恩来与淮安、与少年读书岁月的往来。花开时院里香气很足，来的人多半会绕着这棵树走一圈。'}]
+  ],
+  xinlv: [
+    [{x:.50,y:.40,t:'纪念馆门额',d:'纪念馆就设在淮安新安小学校园内。1929 年陶行知创办新安小学，主张「生活即教育」；1935 年 10 月 10 日，本校 14 名学生组成新安旅行团，在顾问汪达之带领下，带着一台旧放映机从淮安出发向南走去。此后 17 年、行程 5 万余里、足迹遍及 22 个省市区，被誉为「中国少年儿童的一面旗帜」。'}],
+    [{x:.46,y:.50,t:'文献与放映机',d:'展柜里是新旅一路带着的幻灯机、放映机、油印刊物和乐器。他们把抗日影片、唱片和地图带下乡，在城隍庙、集市和部队驻地的打谷场上放电影、演街头剧、教人识字，用这种方式宣传抗日救亡。一群孩子从淮安走到大半个中国，被当时舆论称为抗战烽火里的「游学天团」，也把课堂搬到了路上。放映机一路走一路修，还要手摇发电，是团里的硬功夫。'}],
+    [{x:.50,y:.46,t:'少年群像',d:'展厅以群像复原团员出发时的样子：首批 14 人，最小的 12 岁、最大的 20 岁，背着一台放映机和几件行李。他们一路南下，后来走过皖南、苏北、华中、西北，有人牺牲在路上，有人建国后回到淮安。这组群像没有英雄式的姿态，只有一群孩子站在门口，像随时准备上路。展厅出口留着团员名单，不少人没能走到胜利那天。'}]
+  ],
+  huazhong: [
+    [{x:.09,y:.62,t:'邓子恢像',d:'中楼山墙上挂着邓子恢的黑白画像。1945 年 10 月 25 日，中共中央华中分局在此成立，邓子恢任书记、谭震林任副书记，张鼎丞、粟裕、张爱萍等先后在此工作。分局领导苏、皖、豫三省 73 个县市、约 2500 万人口，是解放战争初期华中地区党、政、军的指挥中枢。旧址的历史陈列于 2010 年 10 月对外开放。'}],
+    [{x:.52,y:.44,t:'外廊与木梯',d:'中楼建于 1934 年，原是两层外廊式校舍，青砖清水墙、木外廊、拱券门窗，木楼梯踩上去会响。华中分局在此驻留近一年，中楼即机关办公处，东楼、北小楼与大礼堂同期保存至今。这类带外廊的砖楼在苏北并不多见——它既留着一所学校的旧影子，也留着一个战役指挥机关的旧影子。楼外廊道至今摆着长凳，坐着说话的人不少。'}],
+    [{x:.52,y:.58,t:'国保碑',d:'碑上刻着「中共中央华中分局旧址」。这里 1995 年列为江苏省文物保护单位，2019 年 10 月列入第八批全国重点文物保护单位。旧址现存中楼、东楼、北小楼与大礼堂四座建筑，位于淮安区东长街、今淮安区委党校院内。从淮安城里过去十几分钟就到，院门并不显眼，很多人从门前走过，不知道里面是什么。'}]
+  ],
+  suwan: [
+    [{x:.50,y:.45,t:'旧址门额',d:'门额「苏皖边区政府旧址」，位于清江浦区淮海南路 30 号。1945 年 11 月，苏皖边区政府在淮阴（今淮安）成立，李一氓任主席，是抗战胜利后在江苏境内建立的一个大型行政区政权。边区政府在此推行减租减息、恢复生产、兴办学校，也发行自己的货币与报刊。纪念馆于 1986 年元旦对外开放。'}],
+    [{x:.50,y:.50,t:'边区政府大门',d:'院落是清末民初的砖木建筑，青砖小瓦、前后数进。边区政府在此办公时，辖苏、皖、豫三省 73 个县市、人口约 2500 万。这些房子原先并不要紧，是一段短暂而特殊的行政史把它们留在了淮安城里。院内保留着办公室与会议室的复原陈列，走进去，能看出那是一所旧宅院被临时改成的机关。'}],
+    [{x:.46,y:.50,t:'边区陈列',d:'陈列分政治、军事、经济、文化几部分，展出边区施政纲领、公文、货币、报刊与支前实物。边币、粮票、印刷版，是那段时期苏北乡村经济生活的直接证据。1946 年下半年战局变化，边区政府撤离淮阴，前后存在不足一年。展线不长，但每件东西背后都是一个具体的年份。展柜旁的复原场景里，桌上摊开的仍是当年的公文样式。'}]
+  ],
+  liulaozhuang: [
+    [{x:.52,y:.32,t:'八十二烈士纪念碑',d:'碑高 19.43 米，取 1943 年之意；碑体如两支架立的钢枪，与大理石底座合起来构成「八二」字样；塔基三座平台共 18 级台阶，寓意 3 月 18 日。1943 年 3 月 18 日，新四军第三师第七旅第十九团第二营四连的 82 名官兵，在刘老庄为掩护淮海区党政军领导机关转移，与日伪军血战一天，连续打退敌人 5 次进攻，最后全部牺牲。'}],
+    [{x:.50,y:.30,t:'纪念广场',d:'陵园始建于 1955 年，占地约 480 亩，是苏北规模最大的烈士纪念地之一。广场北端立着八十二烈士纪念碑，两翼是花坛与红旗造型，四周环以碑廊。每年清明和 3 月 18 日前后，淮安的学校、部队和机关都会来此祭扫。广场很开阔，风从田里一直吹过来——刘老庄周边至今仍是庄稼地。'}],
+    [{x:.50,y:.50,t:'纪念林石',d:'「刘老庄八十二烈士纪念林」石刻后面，栽着 82 棵青松，象征 82 位牺牲的战士。园内另有烈士墓区与纪念馆陈列，1943 年那场战斗就发生在村外的坟地一带，如今是平整的绿地与松柏。刘老庄连这个番号此后一直保留下来，成为人民军队中以连队命名的英雄集体。每年 3 月 18 日前后，陵园会在碑前举行纪念活动。'}]
+  ],
+  cheqiao: [
+    [{x:.62,y:.30,t:'纪念塔',d:'车桥战役纪念塔立在陵园中央，塔身镌刻「车桥战役烈士永垂不朽」。1944 年 3 月，新四军第一师在粟裕等指挥下发起车桥战役，以一部攻坚车桥、主力于外围打援，一举攻克车桥据点，歼灭大批日伪军。此役被视为华中敌后战场由防御转入反攻的重要标志。陵园在淮安区车桥镇，镇子至今保留着当年的老街格局。'}],
+    [{x:.38,y:.60,t:'碑廊与展室',d:'塔侧的碑廊与陈列室，一面墙刻着烈士名录，展柜陈列战役经过、使用过的武器与支前实物。车桥战役中牺牲的将士多数正当年轻，名录上往往只有姓名、籍贯和年份，找不到几句生平。碑廊下常有人逐行看完，再走回塔前。展室空间不大，但把一场战役的来龙去脉讲清楚了。陵园在车桥镇西侧，镇上老人多半还能说出当年打仗的位置。'}],
+    [{x:.50,y:.42,t:'战役要图',d:'展板上的车桥战役要图，标出攻坚与打援两条线：以一部兵力强攻车桥据点，主力埋伏于芦家滩、韩庄一带，打击来自淮阴、泗阳方向的援敌。图上的箭头不多，却是一次精心计算的围点打援。1944 年 3 月 5 日凌晨发起战斗，一昼夜之内攻克车桥——这张图是理解整场战役最省话的一件展品。'}]
+  ],
+  huanghuatang: [
+    [{x:.47,y:.50,t:'军部旧址正房',d:'正房是茅草顶、青砖墙的苏北民居样式，门匾「新四军军部旧址」。1943 年初，新四军军部移驻黄花塘，陈毅、张云逸等在此办公，指挥苏、皖、浙、鄂、豫五省敌后抗战，直到抗战胜利前夕北移。军部机关散住在周边几个村子里，一道道作战命令就是从这个院子里发出，再连夜送往前线。院里的树木与草顶按原状维护，看不出多少修饰。'}],
+    [{x:.50,y:.45,t:'军装与文献',d:'展柜里是新四军的军装、绑腿、挎包、油印文件与手抄乐谱。军部在乡村坚持，条件极其简单：一张桌、一盏油灯、一部电台，就是一级指挥机关的全部。这类实物在黄花塘留存较多，当地百姓当年替部队藏下了不少东西。馆内还复原了会议室与作战值班室，桌椅摆放参照老照片还原。说明牌上写着年份与使用者，多数名字已不可考。'}],
+    [{x:.50,y:.44,t:'将帅群像',d:'馆内是陈毅、张云逸等新四军领导人的群像。黄花塘时期，这里是华中敌后抗战的指挥中枢：军部在这里统一指挥新四军各师各旅的对敌斗争，也协调各根据地的建设。许多后来成为中国人民解放军高级将领的指挥员，都从这段时期、从这片村庄走过。纪念馆位于盱眙县黄花塘镇，馆区与旧址院落一并免费开放，是苏皖敌后抗战史最集中的展示点之一。'}]
+  ],
+  lianshui: [
+    [{x:.50,y:.35,t:'涟水战役烈士纪念碑',d:'纪念碑立于涟水县城北的烈士陵园内。1946 年，涟水保卫战在废黄河两岸展开，国民党军整编第七十四师等部进攻涟水，华中野战军在此反复阻击，战斗持续一个多月，双方伤亡都很重。涟水一役迟滞了对方的推进，也消耗了其主力，是苏北战场上一次惨烈的城市攻防战。碑身题字在松柏之间十分醒目。'}],
+    [{x:.50,y:.45,t:'涟水保卫战纪念馆',d:'纪念馆陈列战役经过、支前故事与烈士名录。1946 年的涟水之战，当地百姓抬担架、送军粮、撑船渡河，废黄河沿线几乎村村有支前队。馆内展出的实物多是当年群众用过的扁担、船只构件与家信。涟水是革命老区县，境内还留有抗日战争时期的多处遗址，这座馆是其中最集中的一处。馆前广场平日人不多，节假日以学校组织的团体为主。'}],
+    [{x:.50,y:.40,t:'烈士碑与纪念林',d:'碑身隐在松柏之间，两次涟水保卫战牺牲的战士安葬于此。他们中不少人的籍贯远至山东、河南、安徽，牺牲时正当年轻。陵园里树龄最长的松柏，是战后由部队和当地群众一同栽下的。如今园内很安静，来祭扫的多是学校、机关和部队组织来的，一站就是半个多小时。涟水在抗日战争与解放战争时期都打过硬仗，陵园把这两段收在了一起。'}]
+  ],
+  guantianpei: [
+    [{x:.46,y:.33,t:'关天培画像',d:'正厅悬挂关天培朝服画像，两侧展柜陈列祠史与虎门之战资料。关天培（1781—1841），字仲因，号滋圃，江苏淮安山阳人，清代广东水师提督。他在任上整顿海防、修筑炮台、严缉走私，与林则徐在广东禁烟抗英配合最密。画像中的朝服与顶戴是清代武官的正式装束，常年悬挂，颜色已经沉下来。'}],
+    [{x:.50,y:.15,t:'「关忠节公祠」门额',d:'门额「关忠节公祠」，「忠节」是关天培殉国后清廷所赐谥号，两侧楹联记其战功与谥号。1841 年 2 月，英军总攻虎门横档、威远诸炮台，关天培坐镇靖远炮台，率部死守，在援兵未至、炮台被攻破的情况下力战殉国，部属多数同时战死。虎门一役，是鸦片战争中最惨烈的一节。祠内把虎门诸炮台的位置画成一张图，看图才明白当时为何守不住。'}],
+    [{x:.50,y:.34,t:'祠门与院落',d:'祠前甬道直通正门，青砖小瓦、木门石鼓，保持旧制。关天培祠在淮安古城内，是后人纪念这位民族英雄的祠堂，现为淮安重要的爱国主义教育场所。祠不大，一进院落，展陈以虎门之战与清代海防为主线。从祠门出来走不远就是镇淮楼与淮安府署，古城几处纪念地步行即可串成一条线。院里常设讲解，寒暑假来的学生最多。'}]
+  ],
+  gongcheng: [
+    [{x:.50,y:.55,t:'亭中石碑',d:'亭内石碑铭刻攻城经过与阵亡将士姓名。1945 年 9 月，新四军攻克淮阴城，歼灭拒降的伪军，这是华中地区抗战胜利后的一次重要攻城战。战斗从拂晓打到黄昏，突破口在城东南，登城的突击队伤亡最重。此役使苏中、苏北、淮南、淮北几块解放区连成一片，也为苏皖边区政府在淮阴成立创造了条件。'}],
+    [{x:.50,y:.40,t:'纪念亭',d:'纪念亭飞檐翘角，亭上匾额「浩气长存」。亭为六角攒尖顶，红柱青瓦，立在人民路一带的街口，是淮安城里最容易被路过者忽略的一处纪念建筑。1945 年 9 月淮阴城攻坚战中，189 名将士阵亡，当地建亭纪念。亭子不大，碑在亭中、字在碑上，晴天从栏杆的空隙能一直看到碑阴。亭子四周是低矮的石栏，人走近了才看得清碑上的字。'}],
+    [{x:.50,y:.42,t:'亭与碑',d:'飞檐亭与碑座同框，碑身铭刻 189 名攻城阵亡将士。他们多牺牲在登城与巷战之中，姓名按部队序列镌刻，籍贯、年龄并不齐全。抗战胜利刚一个月，仗就打到了淮阴城下——这座亭子记的正是这样一个时间点。今天亭子所在的街口早已是市区，碑上的字每年都有人来描一遍。碑侧另刻有建亭经过，字比正面小，常常被人忽略。'}]
+  ]
+};
+
+/* 结业信全文（按作者来信录入） */
+var LETTER = [
+  '同学们：',
+  '今天这一路，我看着你们从纪念馆的台阶上走下来，在故居的小院里站着不吭声，在读书旧址的窗下看了很久。我心里是高兴的。你们大概以为我只是墙上的几张照片、几行字，其实我一直在这儿。',
+  '淮安这几条巷子，我小时候天天跑。十二岁那年我离开家去东北，校长问我们为什么念书，我说，为中华之崛起而读书。那时候我不懂这句话有多重，只知道国家弱了，念书的人就得替它担着。你们今天能把这十几个地方都走一遍，比我当年想得远。',
+  '有几句话，趁你们还愿意听，我想说给你们。',
+  '第一，读书别只读考试要考的。念书是为了长本事、长眼界，长了本事才好给社会做事。你们这个年纪最怕的不是不会，是以为自己会了。',
+  '第二，别怕难。刘老庄那八十二位同志，那天他们面对的是什么，你们在纪念碑前站一会儿就能想到。难处是常态，怕难的人走不远。',
+  '第三，手要伸到泥土里去。涟水、车桥、黄花塘，那些地方的人当年把粮食、把孩子都交给了队伍。你们将来做事，别只坐在屋里想，要去看、去问、去帮。',
+  '第四，把身体养好，把心放宽。日子长着呢，不是一年两年就能看见结果的。你们赶上了好时候，会比我走得更远。',
+  '我这辈子没什么可留给你们的，只有一句老话 —— 愿相会于中华腾飞世界时。',
+  '我等你们。'
+];
+
+/* =========================================================
+   数据层：12 个点位
+   ========================================================= */
+var SITES = [
+  { id:'guju', no:1, name:'周恩来故居', short:'周恩来故居', district:'淮安区', x:668, y:472, lon:119.1420, lat:33.5030, ch:'居',
+    story:'驸马巷 7 号，1898 年 3 月 5 日，周恩来诞生在这座青砖小院里。他在此度过童年，直到 12 岁离开淮安北上求学。院中的水井、菜地，还留着当年的样子。',
+    source:'据周恩来故居公开资料整理',
+    shots:[{n:'故居正门',c:'驸马巷 7 号的青砖门楼'},{n:'故居外景',c:'青砖小瓦的院落外墙'},{n:'后院',c:'东西两院共 32 间房'}],
+    details:[
+      ['院落格局','故居由东西相连的两个宅院组成，占地约 1987 平方米，共有大小房屋 32 间，是典型的明清苏北民居。'],
+      ['原状陈列','院内的诞生房、童年读书房、主堂屋、嗣父母住房、乳母住房及厨房、榆树、水井、菜地等，均按原状修复陈列。'],
+      ['匾额与展览','门匾由邓小平题写；西院设有周恩来家世家风、周恩来与家乡等图片展，后院有周恩来墨迹碑廊。']
+    ],
+    quiz:[
+      {q:'周恩来故居位于淮安的哪条街巷？',o:['驸马巷','桃花巷','估衣街','河下街'],a:0,e:'故居位于淮安区驸马巷 7 号。'},
+      {q:'周恩来诞生于哪一年？',o:['1898 年','1893 年','1901 年','1888 年'],a:0,e:'1898 年 3 月 5 日，周恩来诞生于此。'},
+      {q:'周恩来祖籍是？',o:['浙江绍兴','江苏淮安','天津','湖南长沙'],a:0,e:'周恩来生于淮安，祖籍浙江绍兴。'}
+    ]},
+  { id:'cheqiao', no:2, name:'车桥战役烈士陵园', short:'车桥战役', district:'淮安区', x:795, y:355, lon:119.3200, lat:33.4200, ch:'桥',
+    story:'1944 年 3 月，新四军第一师在粟裕、叶飞指挥下发起车桥战役，攻克日军据点，是华中敌后战场由防御转向反攻的重要一战。',
+    source:'据车桥战役烈士陵园公开资料整理',
+    shots:[{n:'纪念塔',c:'陵园内的车桥战役纪念塔'},{n:'碑廊与展室',c:'塔旁的碑廊与陈列室'},{n:'战役要图',c:'展板上的车桥战役经过'}],
+    details:[
+      ['战役','1944 年 3 月，新四军第一师在粟裕、叶飞指挥下发起车桥战役，采取攻坚打援的战法，攻克车桥据点并重创增援之敌。'],
+      ['意义','车桥战役是华中敌后战场转入反攻的重要标志，使苏中、苏北、淮南、淮北四块根据地进一步连成一片。'],
+      ['纪念','陵园内建有车桥战役纪念塔、烈士墓与陈列设施，为淮安市文物保护单位、爱国主义教育基地。']
+    ],
+    quiz:[
+      {q:'车桥战役发生在哪一年？',o:['1944 年','1940 年','1945 年','1943 年'],a:0,e:'1944 年 3 月，车桥战役打响。'},
+      {q:'车桥战役由谁指挥？',o:['粟裕、叶飞','彭德怀','刘伯承','陈毅'],a:0,e:'由新四军第一师师长粟裕、副师长叶飞等指挥。'},
+      {q:'车桥战役的历史意义是？',o:['华中敌后战场转入反攻的重要标志','解放战争的开端','抗日战争的起点','土地革命的开始'],a:0,e:'车桥战役是华中敌后战场转入反攻的重要标志。'}
+    ]},
+  { id:'huanghuatang', no:3, name:'黄花塘新四军军部纪念馆', short:'黄花塘军部', district:'盱眙县', x:330, y:595, lon:118.6200, lat:32.9800, ch:'军',
+    story:'1943 年 1 月 10 日，新四军军部暨中共中央华中局移驻盱眙黄花塘。此后两年八个月，陈毅等在此指挥华中抗战，小小的村庄成为苏、皖、浙、鄂、豫五省敌后抗战的指挥中枢。',
+    source:'据黄花塘新四军军部纪念馆、江苏省地方志公开资料整理',
+    shots:[{n:'军部旧址正房',c:'茅草顶砖墙，门匾「新四军军部旧址」'},{n:'军装与文献',c:'展柜中的新四军军装与油印文献'},{n:'将帅群像',c:'馆内领导人形象陈列'}],
+    details:[
+      ['移驻','1943 年 1 月 10 日，新四军军部暨中共中央华中局由盐阜区移驻盱眙黄花塘，直至抗战胜利，历时两年八个月。'],
+      ['指挥范围','这一时期，黄花塘成为苏、皖、浙、鄂、豫五省敌后抗日根据地的指挥中心，陈毅、张云逸等在此运筹华中抗战。'],
+      ['纪念设施','旧址 1986 年 10 月对外开放，2003 年新建纪念馆，由军部旧址、参谋处旧址及陈毅、张云逸、曾山旧居等部分组成，为全国百家红色旅游经典景区。']
+    ],
+    quiz:[
+      {q:'黄花塘新四军军部位于哪个县？',o:['盱眙县','淮安区','涟水县','洪泽区'],a:0,e:'军部驻地位于盱眙县黄花塘镇。'},
+      {q:'新四军军部移驻黄花塘是在哪一年？',o:['1943 年','1941 年','1945 年','1937 年'],a:0,e:'1943 年 1 月 10 日，军部移驻黄花塘。'},
+      {q:'新四军的全称是？',o:['国民革命军陆军新编第四军','中国工农红军第四军','八路军第四军','新编第四师'],a:0,e:'全称为国民革命军陆军新编第四军。'}
+    ]},
+  { id:'lianshui', no:4, name:'涟水保卫战纪念馆', short:'涟水保卫战', district:'涟水县', x:702, y:212, lon:119.2600, lat:33.7800, ch:'涟',
+    story:'1946 年，涟水保卫战打响。解放军与国民党军在废黄河两岸反复争夺，无数年轻的生命留在了这片土地上。',
+    source:'据涟水战役烈士陵园、江苏省地方志公开资料整理',
+    shots:[{n:'纪念碑碑身',c:'「涟水战役烈士纪念碑」题字'},{n:'纪念馆外景',c:'涟水保卫战纪念馆'},{n:'碑与纪念林',c:'碑身隐在松柏之间'}],
+    details:[
+      ['时间与性质','1946 年，解放战争初期，解放军在涟水地区进行保卫战，史称涟水保卫战（有第一次、第二次之分）。'],
+      ['对手与战果','对手为国民党军整编第七十四师等部；据江苏省地方志记载，两次涟水保卫战共歼灭国民党军 1.3 万人。'],
+      ['纪念','涟水战役烈士纪念碑与纪念馆保存了战役史料与烈士名录，是当地重要的爱国主义教育场所。']
+    ],
+    quiz:[
+      {q:'涟水保卫战发生在哪个时期？',o:['解放战争时期','抗日战争时期','北伐战争时期','抗美援朝时期'],a:0,e:'1946 年，涟水保卫战发生在解放战争时期。'},
+      {q:'涟水保卫战的时间是？',o:['1946 年','1937 年','1949 年','1943 年'],a:0,e:'1946 年，涟水保卫战打响。'},
+      {q:'涟水保卫战的主要交战方是？',o:['解放军与国民党军','新四军与日军','八路军与伪军','志愿军与美军'],a:0,e:'解放战争时期，解放军与国民党军在此激战。'}
+    ]},
+  { id:'guantianpei', no:5, name:'关天培祠', short:'关天培祠', district:'淮安区', x:642, y:420, lon:119.1400, lat:33.5060, ch:'关',
+    story:'淮安区，一座祠堂纪念着鸦片战争中的民族英雄关天培。1841 年虎门之战，身为广东水师提督的他率部死战，壮烈殉国。',
+    source:'据关天培祠公开资料整理',
+    shots:[{n:'祠内关天培像',c:'正厅悬挂关天培画像，两侧为展柜'},{n:'门额',c:'门额「关忠节公祠」'},{n:'正门院落',c:'青砖祠门与院落甬道'}],
+    details:[
+      ['人物','关天培（1781—1841），江苏淮安人，清代广东水师提督，鸦片战争中的抗英名将。'],
+      ['殉国','1841 年 2 月，英军进攻虎门，关天培率部坚守炮台，力战殉国，谥「忠节」。'],
+      ['祠堂','淮安关天培祠为纪念其生平与气节而建，门额为「关忠节公祠」，现为当地爱国主义教育场所。']
+    ],
+    quiz:[
+      {q:'关天培是哪次战争中的民族英雄？',o:['鸦片战争','甲午战争','抗日战争','中法战争'],a:0,e:'关天培是鸦片战争中的抗英名将。'},
+      {q:'关天培牺牲于哪一场战斗？',o:['虎门之战','定海之战','威海卫之战','大沽口之战'],a:0,e:'1841 年，关天培在虎门之战中殉国。'},
+      {q:'关天培祠位于淮安哪个区？',o:['淮安区','清江浦区','淮阴区','涟水县'],a:0,e:'关天培祠位于淮安区。'}
+    ]},
+  { id:'gongcheng', no:6, name:'淮阴攻城阵亡将士纪念亭', short:'淮阴攻城纪念亭', district:'清江浦区', x:472, y:428, lon:119.0150, lat:33.5800, ch:'亭',
+    story:'1945 年 9 月，新四军攻克淮阴城。攻城战中，一批年轻的将士倒在城墙之下，没能看到这座城市的黎明。今天的纪念亭，就立在当年的战场上。',
+    source:'据淮安党史地图、淮安市党史陈列馆公开资料整理',
+    shots:[{n:'亭中石碑',c:'亭内石碑，铭刻攻城将士'},{n:'纪念亭',c:'「浩气长存」匾额下的纪念亭'},{n:'亭与碑',c:'飞檐亭与碑座'}],
+    details:[
+      ['背景','1945 年 8 月抗战胜利后，新四军发起两淮战役，9 月攻克淮阴城，使苏中、苏北、淮南、淮北解放区连成一片。'],
+      ['纪念','淮阴攻城阵亡将士纪念亭位于清江浦区，亭内立碑，纪念在攻打淮阴城战斗中牺牲的新四军将士。'],
+      ['意义','淮阴的解放为同年 11 月苏皖边区政府在清江成立创造了条件。']
+    ],
+    quiz:[
+      {q:'淮阴攻城战发生在哪一年？',o:['1945 年','1937 年','1949 年','1943 年'],a:0,e:'1945 年 9 月，新四军攻克淮阴城。'},
+      {q:'这场战斗发生在什么背景之下？',o:['抗日战争胜利之际','北伐战争时期','抗美援朝时期','辛亥革命时期'],a:0,e:'1945 年抗战胜利前后，新四军发起两淮战役，淮阴城获得解放。'},
+      {q:'纪念亭纪念的是？',o:['攻城战中牺牲的新四军将士','古代文人','近代商人','外国友人'],a:0,e:'纪念在攻打淮阴城战斗中牺牲的新四军将士。'}
+    ]},
+  { id:'liulaozhuang', no:7, name:'刘老庄八十二烈士陵园', short:'刘老庄烈士陵园', district:'淮阴区', x:512, y:205, lon:119.0500, lat:33.7800, ch:'烈',
+    story:'1943 年 3 月，新四军某部四连 82 名官兵在刘老庄阻击日军，掩护淮海区党政军领导机关转移。他们连续打退敌人多次进攻，从清晨战至黄昏，全部壮烈牺牲。',
+    source:'据刘老庄八十二烈士陵园公开资料整理',
+    shots:[{n:'八十二烈士纪念碑',c:'高 19.43 米，形如架立钢枪'},{n:'纪念广场',c:'碑、花坛与红旗'},{n:'纪念林石',c:'「刘老庄八十二烈士纪念林」'}],
+    details:[
+      ['战斗','1943 年 3 月，新四军第三师第七旅第十九团第四连 82 名官兵，在刘老庄一带阻击日军，掩护淮海区党政军领导机关转移。'],
+      ['结果','全连从清晨战至黄昏，连续打退敌人多次进攻，最终全部壮烈牺牲，被称为「刘老庄连」。'],
+      ['纪念设施','陵园始建于 1955 年，占地约 480 亩，建有八十二烈士墓、纪念碑、纪念馆、八十二棵青松林、壮志亭等，为国家级烈士纪念设施。']
+    ],
+    quiz:[
+      {q:'刘老庄战斗发生在哪一年？',o:['1943 年','1940 年','1945 年','1937 年'],a:0,e:'1943 年 3 月，刘老庄战斗打响。'},
+      {q:'在刘老庄牺牲的烈士共有多少人？',o:['82 人','72 人','92 人','62 人'],a:0,e:'八十二烈士，故名「刘老庄连」。'},
+      {q:'他们的主要任务是？',o:['掩护机关和主力转移','攻城','运送物资','侦察'],a:0,e:'以少敌多，掩护淮海区党政军领导机关转移。'}
+    ]},
+  { id:'suwan', no:8, name:'苏皖边区政府旧址纪念馆', short:'苏皖边区政府', district:'清江浦区', x:566, y:378, lon:119.0300, lat:33.5900, ch:'苏',
+    story:'1945 年 11 月 1 日，苏皖边区政府在清江成立，辖苏、皖、豫三省 53 个县，人口约 2300 万，被誉为「边区建设的楷模」。今天的清江浦，还留着当年的院墙和门楼。',
+    source:'据苏皖边区政府旧址纪念馆、江苏省地方志公开资料整理',
+    shots:[{n:'旧址大门',c:'清江浦区淮海南路'},{n:'基本陈列',c:'边区的政治、经济与文化'},{n:'人物雕塑',c:'边区领导人群像'}],
+    details:[
+      ['成立','1945 年 11 月 1 日，苏皖边区政府在清江市（今淮安市区）成立，主席李一氓。它是继陕甘宁边区政府之后又一模范红色民主政权。'],
+      ['辖区','由苏中、苏北、淮南、淮北四块解放区组成，辖 53 个县，涉及江苏、安徽、河南三省，面积约 10.5 万平方公里，人口约 2300 万。'],
+      ['纪念馆','1985 年 10 月经中宣部批准设立纪念馆，2006 年旧址列为第六批全国重点文物保护单位，2008 年 5 月 1 日起免费开放。']
+    ],
+    quiz:[
+      {q:'苏皖边区政府成立于哪一年？',o:['1945 年','1937 年','1949 年','1927 年'],a:0,e:'1945 年 11 月 1 日，苏皖边区政府在清江成立。'},
+      {q:'苏皖边区政府成立时辖多少个县？',o:['53 个县','73 个县','22 个县','82 个县'],a:0,e:'辖苏、皖、豫三省 53 个县，人口约 2300 万。'},
+      {q:'边区政府成立时所在地当时称？',o:['清江','淮安','涟水','盱眙'],a:0,e:'当时为清江市，即今淮安市区一带。'}
+    ]},
+  { id:'xinlv', no:9, name:'新安旅行团历史纪念馆', short:'新安旅行团', district:'淮安区', x:750, y:398, lon:119.1450, lat:33.5050, ch:'旅',
+    story:'1935 年 10 月 10 日，淮安新安小学 14 名学生组成新安旅行团，最小的 12 岁、最大的 20 岁。他们带着一台旧放映机从淮安出发，历时 17 年、行程 5 万余里、足迹遍及 22 个省市区，被誉为「中国少年儿童的一面旗帜」。',
+    source:'据新安旅行团历史纪念馆、求是网公开资料整理',
+    shots:[{n:'纪念馆大门',c:'馆址设在新安小学校园内'},{n:'展厅',c:'新旅十七年的行程与文献'},{n:'主题浮雕',c:'「为生活教育努力，为民族生存奋斗」'}],
+    details:[
+      ['出发','1935 年 10 月 10 日，新安小学 14 名学生组成新安旅行团，年龄最小的 12 岁、最大的 20 岁，带着放映机与行囊从淮安出发。'],
+      ['行程','十七年间行程 5 万余里，足迹遍及 22 个省市区，以文艺为武器宣传抗日救亡，被誉为「中国少年儿童的一面旗帜」。'],
+      ['母校','新安小学 1929 年由陶行知创办，是新旅的出发地；纪念馆即设于校园内，保存了新旅的文献、照片与实物。']
+    ],
+    quiz:[
+      {q:'新安旅行团从哪所学校出发？',o:['淮安新安小学','淮安中学','晓庄师范','淮阴师范'],a:0,e:'1935 年，新安旅行团从淮安新安小学出发。'},
+      {q:'新安旅行团首批团员共有多少人？',o:['14 人','7 人','22 人','82 人'],a:0,e:'首批 14 名学生，最小的 12 岁。'},
+      {q:'新安旅行团 17 年行程约多少？',o:['5 万余里','5 千里','50 万里','5 百里'],a:0,e:'历时 17 年，行程 5 万余里，足迹遍及 22 个省市区。'}
+    ]},
+  { id:'zel', no:10, name:'周恩来纪念馆', short:'周恩来纪念馆', district:'淮安区', x:705, y:430, lon:119.1470, lat:33.5083, ch:'周',
+    story:'桃花垠畔，一座俯视呈「人」字形的建筑静立水边。1992 年建成开放，馆区七成为水面，主馆与附馆由长廊相连。厅内陈列着周恩来从淮安少年到共和国总理的一生。',
+    source:'据周恩来纪念馆公开资料整理',
+    shots:[{n:'桃花垠全景',c:'湖心岛、水面与淮安城'},{n:'主馆正面',c:'台阶拾级而上，直抵主馆'},{n:'瞻仰大厅',c:'汉白玉坐像与浮雕'},{n:'汉白玉坐像',c:'取总理晚年形象'}],
+    details:[
+      ['建筑格局','主馆坐落在桃花垠的湖心岛上，馆区总面积约 40 万平方米，其中水面约占七成。主馆与附馆之间以长廊相连，形成「人」字形的平面。'],
+      ['基本陈列','《人民总理周恩来》基本陈列按生平分为多个部分，展出照片、文献与实物，另有仿西花厅、岚山诗碑等纪念设施。'],
+      ['参观提示','免费开放，通常周一闭馆，具体以馆方当日公告为准；馆区较大，建议预留 1.5—2 小时。']
+    ],
+    quiz:[
+      {q:'周恩来总理出生于哪里？',o:['江苏淮安','浙江绍兴','天津','南京'],a:0,e:'周恩来 1898 年出生于江苏淮安，祖籍浙江绍兴。'},
+      {q:'纪念馆主体建筑俯视呈什么形状？',o:['「人」字形','「工」字形','圆形','方形'],a:0,e:'主馆俯视呈「人」字形，寓意人民的总理。'},
+      {q:'周恩来总理逝世于哪一年？',o:['1976 年','1975 年','1977 年','1978 年'],a:0,e:'1976 年 1 月 8 日，周恩来总理在北京逝世。'}
+    ]},
+  { id:'dushu', no:11, name:'周恩来童年读书旧址', short:'童年读书旧址', district:'清江浦区', x:505, y:352, lon:119.0250, lat:33.5960, ch:'读',
+    story:'里运河畔的漕运西路 174 号，六岁的周恩来随家人迁居清江浦，在这里读了四年书。后院那株他亲手浇培的腊梅，一百多年后仍在开花，人们叫它「一品梅」。',
+    source:'据周恩来童年读书旧址、江苏党史网公开资料整理',
+    shots:[{n:'旧址正门',c:'门匾「周恩来童年读书处」'},{n:'读书院落',c:'少年周恩来在此读私塾'},{n:'一品梅',c:'周恩来童年浇培的腊梅，百余年树龄'}],
+    details:[
+      ['位置与沿革','旧址位于清江浦区漕运西路 174 号，里运河旁。1904 年周恩来随父母、嗣母迁居清江浦，先寄居外祖父家，后租住于此并在陈家花园私塾就读。'],
+      ['院落组成','由陈家花园私塾馆、周恩来童年故居和「一品梅」活动室组成，另有「童年周恩来在清江浦」「万青选陈列展」两个主题展厅。'],
+      ['一品梅与浮雕墙','后院腊梅为周恩来童年亲手浇培，树龄百余年，寓意「官居一品、德至一品、人至一品」；门前广场有「为中华之崛起而读书」汉白玉浮雕墙。']
+    ],
+    quiz:[
+      {q:'该旧址位于淮安哪个区？',o:['清江浦区','淮安区','淮阴区','洪泽区'],a:0,e:'旧址位于清江浦区漕运西路，里运河畔。'},
+      {q:'周恩来童年在清江浦主要接受什么教育？',o:['私塾启蒙','军校训练','留学预备','职业技能'],a:0,e:'少年周恩来在此读私塾，接受传统启蒙教育。'},
+      {q:'院中那株腊梅被称为什么？',o:['一品梅','报春梅','淮上梅','少年梅'],a:0,e:'这株腊梅为周恩来童年浇培，人称「一品梅」。'}
+    ]},
+  { id:'huazhong', no:12, name:'中共中央华中分局旧址', short:'华中分局旧址', district:'淮安区', x:758, y:458, lon:119.1442, lat:33.5002, ch:'华',
+    story:'淮安区东长街，几幢灰墙黛瓦的民国楼房藏在校园里。1945 年 10 月 25 日，中共中央华中分局在此成立，统一领导苏、皖、豫三省 73 个县市的党政军工作。',
+    source:'据江苏省民政厅、淮安政协文史、人民网公开资料整理',
+    shots:[{n:'中楼',c:'1934 年建成的校舍，后为分局办公楼'},{n:'外廊与展陈',c:'木廊、拱券与邓子恢像'},{n:'国保碑',c:'全国重点文物保护单位'}],
+    details:[
+      ['位置与沿革','旧址位于淮安区东长街，今淮安区委党校院内，原为江苏省第九中学（后为淮安师范学校、楚州中学）校舍。现存中楼、东楼、北小楼与大礼堂。'],
+      ['成立与撤离','1945 年 10 月 25 日，中共中央华中分局、华中军区在淮安成立；邓子恢任书记，谭震林任副书记；1946 年 9 月战略转移，1947 年 11 月华中分局正式撤销。'],
+      ['领导范围','统一领导华中苏、皖、豫三省部分地区约 10.5 万平方公里、2500 多万人口的 73 个县市党政军工作；期间组织苏中「七战七捷」，并在淮安石塘区鹅钱乡开展土改试点。'],
+      ['保护级别','1995 年列为江苏省文物保护单位，2019 年 10 月列为第八批全国重点文物保护单位。']
+    ],
+    quiz:[
+      {q:'中共中央华中分局成立于哪一年？',o:['1945 年','1937 年','1949 年','1927 年'],a:0,e:'1945 年 10 月 25 日，华中分局在淮安成立。'},
+      {q:'华中分局首任书记是？',o:['邓子恢','粟裕','陈毅','谭震林'],a:0,e:'邓子恢任书记，谭震林任副书记。'},
+      {q:'华中分局旧址位于淮安哪个区？',o:['淮安区','盱眙县','涟水县','金湖县'],a:0,e:'旧址位于淮安区东长街，今淮安区委党校院内。'}
+    ]},
+
+];
+
+/* =========================================================
+   状态层
+   ========================================================= */
+var KEY='xinlv_huaian_v2', WN='XLSTATE:';
+var state={name:'',visited:{},quiz:{},photo:{},score:{}};
+function absorb(raw){
+  try{
+    var o=JSON.parse(raw);
+    if(o&&typeof o==='object'){ state=Object.assign(state,o); return true; }
+  }catch(e){}
+  return false;
+}
+function load(){
+  var raw=null;
+  try{ raw=localStorage.getItem(KEY); }catch(e){}
+  if(raw && absorb(raw)) return;
+  // 部分浏览器以 file:// 打开时限制 localStorage，用 window.name 兜底
+  try{
+    if(window.name && window.name.indexOf(WN)===0){ absorb(window.name.slice(WN.length)); }
+  }catch(e){}
+}
+function save(){
+  var s=JSON.stringify(state);
+  try{ localStorage.setItem(KEY,s); }catch(e){}
+  try{ if(s.length<3*1024*1024) window.name=WN+s; }catch(e){}
+}
+
+/* =========================================================
+   工具
+   ========================================================= */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var toastTimer=null;
+function toast(msg){
+  var t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2200);
+}
+var currentPage='home';
+function go(id){
+  var el=$('#page-'+id);
+  if(!el) return;
+  if(id!==currentPage){
+    $$('.page').forEach(function(p){ p.classList.remove('active'); });
+    void el.offsetWidth;
+    el.classList.add('active');
+    currentPage=id;
+  }
+  window.scrollTo(0,0);
+  document.body.classList.toggle('map-open', id==='map');
+  if(id==='home') renderHome();
+  if(id==='map') renderMap();
+  if(id==='passport') renderPassport();
+}
+function goBadges(){
+  go('passport');
+  var el=$('#badgewall');
+  if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },140);
+}
+function haversine(lat1,lon1,lat2,lon2){
+  var R=6371000, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function byId(id){ for(var i=0;i<SITES.length;i++){ if(SITES[i].id===id) return SITES[i]; } return null; }
+function shotsOf(s){ return (PHOTO_DATA&&PHOTO_DATA[s.id])||[]; }
+function isDone(s){ return (state.quiz[s.id]||0)>=2 && !!state.photo[s.id]; }
+function doneCount(){ return SITES.filter(isDone).length; }
+
+/* =========================================================
+   首页
+   ========================================================= */
+function renderHome(){
+  var v=Object.keys(state.visited).length;
+  var s=doneCount();
+  var sc=Object.keys(state.score).reduce(function(a,k){ return a+(state.score[k]||0); },0);
+  $('#kpiVisit').textContent=v;
+  $('#kpiSeal').textContent=s;
+  $('#kpiScore').textContent=sc;
+  var pct=Math.round(s/12*100);
+  $('#homeBar').style.width=pct+'%';
+  $('#homePct').textContent=pct+'%';
+}
+
+/* =========================================================
+   地图
+   ========================================================= */
+var selSite=null;
+function clearSel(){
+  selSite=null;
+  var t=$('#selTitle'); if(t) t.textContent='请选择研学点位';
+  var u=$('#selSub'); if(u) u.textContent='淮安 · 12 处红色点位';
+  var st=$('#selState'); if(st){ st.textContent='未选择'; st.classList.remove('done'); }
+  var d=$('#selDesc'); if(d) d.textContent='点击地图上的编号圆点，或点击下方的地点名称来选择点位。完成「答题」与「VR 留影」后，该点位变为红点。';
+  ['selQuiz','selVR','selOpen'].forEach(function(x){ var b=$('#'+x); if(b) b.disabled=true; });
+  var qb=$('.sp-q'); if(qb){ qb.textContent='?'; qb.style.background='#e23b32'; }
+  $$('#chips .pchip, #markers .marker').forEach(function(c){ c.classList.remove('sel'); });
+}
+function selectSite(id){
+  var s=byId(id); if(!s) return;
+  selSite=s;
+  var done=isDone(s);
+  var t=$('#selTitle'); if(t) t.textContent=s.no+'. '+s.short;
+  var u=$('#selSub'); if(u) u.textContent=s.district+' · '+(done?'已完成':'待完成');
+  var st=$('#selState'); if(st){ st.textContent=done?'已完成':'待完成'; st.classList.toggle('done',done); }
+  var d=$('#selDesc');
+  if(d) d.textContent=done
+    ? '该点位已完成「答题 + VR 留影」。可以再看一遍实景，或进入点位详情。'
+    : '已选择该点位。点「答题」完成 3 题，或点「VR 留影」进入实景拍照；两项都完成后，地图上的点变为红点。';
+  ['selQuiz','selVR','selOpen'].forEach(function(x){ var b=$('#'+x); if(b) b.disabled=false; });
+  var q=$('#selQuiz'); if(q) q.textContent=done?'再答一次':'答题';
+  var v=$('#selVR'); if(v) v.textContent=done?'再看实景':'VR 留影';
+  var qb=$('.sp-q'); if(qb){ qb.textContent=done?'✓':'?'; qb.style.background=done?'#3f7d55':'#e23b32'; }
+  $$('#chips .pchip').forEach(function(c){ c.classList.toggle('sel', c.getAttribute('data-id')===id); });
+  $$('#markers .marker').forEach(function(g){ g.classList.toggle('sel', g.getAttribute('data-id')===id); });
+}
+function renderMap(){
+  var g=$('#markers'); if(!g) return;
+  g.innerHTML='';
+  SITES.forEach(function(s){
+    var done=isDone(s);
+    var grp=document.createElementNS('http://www.w3.org/2000/svg','g');
+    grp.setAttribute('class','marker'+(done?' done':'')+((selSite&&selSite.id===s.id)?' sel':''));
+    grp.setAttribute('data-id',s.id);
+    grp.innerHTML=
+      '<circle class="ring" cx="'+s.x+'" cy="'+s.y+'" r="17"></circle>'+
+      '<circle class="dot" cx="'+s.x+'" cy="'+s.y+'" r="17" fill="'+(done?'#6f100c':'#f7e6c4')+'" stroke="'+(done?'#f0c96a':'#d9a84a')+'" stroke-width="'+(done?'2.2':'1.8')+'"></circle>'+
+      '<text x="'+s.x+'" y="'+(s.y+6)+'" text-anchor="middle">'+s.no+'</text>';
+    grp.addEventListener('click',function(){ selectSite(s.id); });
+    g.appendChild(grp);
+  });
+
+  var chips=$('#chips'); chips.innerHTML='';
+  SITES.forEach(function(s){
+    var c=document.createElement('button');
+    c.type='button';
+    c.className='pchip'+(isDone(s)?' done':'')+((selSite&&selSite.id===s.id)?' sel':'');
+    c.setAttribute('data-id',s.id);
+    c.textContent=s.no+'. '+s.short;
+    c.addEventListener('click',function(){ selectSite(s.id); });
+    chips.appendChild(c);
+  });
+
+  var dc=doneCount();
+  $('#mapPct').textContent=dc+'/12';
+  var md=$('#mapDone'); if(md) md.textContent=dc;
+  var mb=$('#mapBar'); if(mb) mb.style.width=(dc/12*100)+'%';
+  if(selSite) selectSite(selSite.id);
+}
+
+/* =========================================================
+   点位详情
+   ========================================================= */
+var currentSite=null, rollNext=false;
+function openSite(id){
+  var s=byId(id); if(!s) return;
+  var needRoll=rollNext; rollNext=false;
+  currentSite=s;
+  $('#siteTitle').textContent=s.no+'. '+s.short;
+  var qs=state.quiz[s.id]||0, ph=!!state.photo[s.id], done=isDone(s);
+  var shots=shotsOf(s);
+  var html='';
+
+  html+='<div class="site-hero">';
+  if(shots[0]) html+='<img src="'+shots[0]+'" alt="'+s.name+' 实景">';
+  html+='<div class="mask">'+
+          '<div class="meta">'+s.district+' · 第 '+s.no+' 站'+(done?' · 已完成':'')+'</div>'+
+          '<h3>'+s.name+'</h3>'+
+        '</div>'+
+        '<button class="play" onclick="openVR(\''+s.id+'\',0)">▶ VR 实景</button>'+
+      '</div>';
+
+  html+='<div class="card">'+
+          '<p class="story">'+s.story+'</p>'+
+          '<div class="source">'+s.source+'</div>'+
+        '</div>';
+
+  html+='<div class="card">'+
+          '<h3 style="margin:0 0 4px;font-size:16px">实景 VR 环视 <span class="pill">'+shots.length+' 个视角</span></h3>'+
+          '<p class="small muted" style="margin:0 0 10px">现场实拍，可拖动环视、缩放、切换视角，并在其中拍一张留影。</p>'+
+          '<div class="gallery" id="siteGallery">';
+  shots.forEach(function(u,i){
+    html+='<div class="shot" data-i="'+i+'"><img src="'+u+'" alt="视角 '+(i+1)+'"><span>'+(s.shots[i]?s.shots[i].n:'视角 '+(i+1))+'</span></div>';
+  });
+  html+='</div>'+
+        '<button class="btn primary block" style="margin-top:4px" onclick="openVR(\''+s.id+'\',0)">进入 VR 实景漫游</button>'+
+      '</div>';
+
+  html+='<div class="card">'+
+          '<h3 style="margin:0 0 6px;font-size:16px">点位详解</h3>'+
+          '<div class="acc">';
+  s.details.forEach(function(d,i){
+    html+='<div class="acc-item">'+
+            '<div class="acc-h"><span class="k">'+(i+1)+'</span><span>'+d[0]+'</span><span class="arw">›</span></div>'+
+            '<div class="acc-b"><div>'+d[1]+'</div></div>'+
+          '</div>';
+  });
+  html+='</div></div>';
+
+  html+='<div class="card">'+
+          '<h3 style="margin:0 0 8px;font-size:16px">完成条件</h3>'+
+          '<div class="chk '+(qs>=2?'ok':'')+'"><span class="b">'+(qs>=2?'✓':'1')+'</span><span>闯关答对 2 题　'+(qs?'（最高 '+qs+'/3）':'')+'</span></div>'+
+          '<div class="chk '+(ph?'ok':'')+'"><span class="b">'+(ph?'✓':'2')+'</span><span>在 VR 实景中拍一张留影</span></div>'+
+          '<div class="actions" style="margin-top:14px;display:flex;gap:10px">'+
+            '<button class="btn '+(qs>=2?'ghost':'primary')+'" style="flex:1" onclick="openQuiz(\''+s.id+'\')">'+(qs>=2?'重新闯关':'开始闯关')+'</button>'+
+            '<button class="btn '+(ph?'ghost':'primary')+'" style="flex:1" onclick="openVR(\''+s.id+'\',0)">'+(ph?'重拍留影':'去 VR 拍摄')+'</button>'+
+          '</div>'+
+          (done?'<div class="result">已完成：'+s.short+' 的印章与留影已收入护照</div>':'')+
+          (ph?'<div class="mypic" onclick="previewPhoto(byId(\''+s.id+'\'),state.photo[\''+s.id+'\'])"><img src="'+state.photo[s.id]+'" alt="我的留影"><span><b>我的 VR 留影</b>已贴入护照，点击查看大图</span></div>':'')+
+          '<div style="text-align:center;margin-top:10px"><button class="btn thin ghost" onclick="geoCheck(\''+s.id+'\')">到达校验（可选）</button></div>'+
+        '</div>'+
+        '<div class="sitenav">'+
+          '<button class="btn thin ghost" onclick="rollSite(-1)">‹ 上一站</button>'+
+          '<span class="pos">第 '+s.no+' / 12 站</span>'+
+          '<button class="btn thin ghost" onclick="rollSite(1)">下一站 ›</button>'+
+        '</div>';
+
+  $('#siteBody').innerHTML=html;
+  $$('#siteGallery .shot').forEach(function(el){
+    el.addEventListener('click',function(){ openVR(s.id, parseInt(el.getAttribute('data-i'),10)||0); });
+  });
+  $$('#siteBody .acc-h').forEach(function(h){
+    h.addEventListener('click',function(){ h.parentNode.classList.toggle('open'); });
+  });
+  go('site');
+  if(needRoll){
+    var body=$('#siteBody');
+    body.classList.remove('roll-in'); void body.offsetWidth; body.classList.add('roll-in');
+  }
+}
+
+function rollSite(d){
+  if(!currentSite) return;
+  var i=SITES.indexOf(currentSite);
+  var n=SITES[(i+d+SITES.length)%SITES.length];
+  rollNext=true;
+  openSite(n.id);
+}
+
+function geoCheck(id){
+  var s=byId(id); if(!s) return;
+  if(!navigator.geolocation){ toast('当前环境不支持定位，可直接进入 VR'); return; }
+  toast('正在定位…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var d=haversine(pos.coords.latitude,pos.coords.longitude,s.lat,s.lon);
+    if(d<=1000){
+      state.visited[s.id]='geo'; save();
+      toast('已确认到达，距点位约 '+Math.round(d)+' 米');
+      if(currentSite&&currentSite.id===s.id) openSite(s.id);
+    }else{
+      toast('距该点位约 '+(d/1000).toFixed(1)+' 公里，可先看 VR 实景');
+    }
+  },function(){ toast('定位失败，可先看 VR 实景'); },{enableHighAccuracy:true,timeout:9000,maximumAge:0});
+}
+
+/* =========================================================
+   VR 实景引擎
+   ========================================================= */
+var VR={id:null,idx:0,list:[],imgs:[],ox:0,oy:0,zoom:1,drag:false,px:0,py:0,auto:false,gyro:false,
+        last:0,tour:0,raf:0,base:1,from:null};
+var vrCanvas,vrCtx;
+
+function openVR(id,idx){
+  var s=byId(id); if(!s) return;
+  var list=shotsOf(s);
+  if(!list.length){ toast('该点位暂无实景素材'); return; }
+  VR.id=id; VR.idx=Math.max(0,Math.min(idx||0,list.length-1));
+  VR.from=currentPage;
+  VR.list=list; VR.ox=0; VR.oy=0; VR.zoom=1; VR.auto=false; VR.tour=0;
+  vrCanvas=$('#vrCanvas'); vrCtx=vrCanvas.getContext('2d');
+  $('#vrTitle').innerHTML=s.name+'<small id="vrSub">'+(s.shots[VR.idx]?s.shots[VR.idx].c:'现场实景')+'</small>';
+  $('#vrModal').classList.add('open');
+  $('#vrModal').setAttribute('aria-hidden','false');
+  document.body.classList.add('vr-open');
+  $('#vrAutoBtn').classList.remove('on');
+  $('#vrGyroBtn').classList.remove('on');
+  renderVRShots();
+  loadVRImages(function(){
+    resetView();
+    if(!VR.raf) loopVR(performance.now());
+  });
+  var hint=$('#vrHint'); hint.style.opacity='1';
+  setTimeout(function(){ hint.style.opacity='0'; },2600);
+}
+
+function loadVRImages(cb){
+  var done=0, need=VR.list.length;
+  VR.imgs=VR.list.map(function(u,i){
+    var im=new Image();
+    im.onload=im.onerror=function(){ done++; if(done>=need&&cb) cb(); };
+    im.src=u;
+    return im;
+  });
+}
+
+function renderVRShots(){
+  var box=$('#vrShots'); box.innerHTML='';
+  var s=byId(VR.id);
+  VR.list.forEach(function(u,i){
+    var d=document.createElement('div');
+    d.className='vs'+(i===VR.idx?' on':'');
+    d.innerHTML='<img src="'+u+'" alt="视角 '+(i+1)+'">';
+    d.addEventListener('click',function(){ switchShot(i); });
+    box.appendChild(d);
+  });
+  $('#vrCompass').textContent='视角 '+(VR.idx+1)+' / '+VR.list.length;
+  buildSpots();
+}
+
+/* ---------------- 展品热区 ---------------- */
+function buildSpots(){
+  var box=$('#vrSpots'); if(!box) return;
+  box.innerHTML='';
+  var arr=(SPOTS[VR.id]&&SPOTS[VR.id][VR.idx])||[];
+  arr.forEach(function(sp,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='vr-spot'; b.textContent='展';
+    b.setAttribute('aria-label',sp.t);
+    b.addEventListener('click',function(e){
+      e.stopPropagation(); openSpot(i);
+    });
+    box.appendChild(b);
+  });
+  positionSpots();
+}
+
+function positionSpots(){
+  var stage=$('#vrStage'); if(!stage) return;
+  var W=stage.clientWidth, H=stage.clientHeight;
+  var im=VR.imgs[VR.idx]; if(!im||!im.naturalWidth) return;
+  var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight)*VR.zoom;
+  var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
+  var maxX=Math.max(0,(dw-W)/2), maxY=Math.max(0,(dh-H)/2);
+  var dx=(W-dw)/2+VR.ox*maxX, dy=(H-dh)/2+VR.oy*maxY;
+  var arr=(SPOTS[VR.id]&&SPOTS[VR.id][VR.idx])||[];
+  var els=$$('#vrSpots .vr-spot');
+  arr.forEach(function(sp,i){
+    var el=els[i]; if(!el) return;
+    var X=dx+sp.x*dw, Y=dy+sp.y*dh;
+    var vis=(X>30 && X<W-30 && Y>96 && Y<H-168);
+    el.classList.toggle('hide',!vis);
+    el.style.left=X+'px'; el.style.top=Y+'px';
+  });
+}
+
+function openSpot(k){
+  var arr=(SPOTS[VR.id]&&SPOTS[VR.id][VR.idx])||[];
+  var sp=arr[k];
+  if(!sp){ toast('这个视角暂无展品说明'); return; }
+  var img=$('#spotImg');
+  img.src=VR.list[VR.idx];
+  img.style.objectPosition=(Math.round(sp.x*100))+'% '+(Math.round(sp.y*100))+'%';
+  img.style.transformOrigin=(Math.round(sp.x*100))+'% '+(Math.round(sp.y*100))+'%';
+  img.style.transform='scale('+(sp.z||2.1)+')';
+  $('#spotTitle').textContent=sp.t;
+  $('#spotText').textContent=sp.d;
+  $('#spotPop').classList.add('open');
+}
+function closeSpot(){ $('#spotPop').classList.remove('open'); }
+
+function resetView(){
+  VR.ox=0; VR.oy=0; VR.zoom=1; VR.tour=0;
+  VR.base=1;
+}
+
+function switchShot(i){
+  if(i===VR.idx) return;
+  rollVR(function(){
+    VR.idx=i; resetView();
+    var s=byId(VR.id);
+    $('#vrTitle').innerHTML=s.name+'<small>'+(s.shots[i]?s.shots[i].c:'现场实景')+'</small>';
+    renderVRShots();
+  });
+}
+
+function rollVR(mid){
+  var stage=$('#vrStage');
+  stage.classList.remove('rolling');
+  void stage.offsetWidth;
+  stage.classList.add('rolling');
+  setTimeout(mid,300);
+  setTimeout(function(){ stage.classList.remove('rolling'); },700);
+}
+
+function loopVR(t){
+  if(!$('#vrModal').classList.contains('open')){ VR.raf=0; return; }
+  var dt=Math.min(60,t-(VR.last||t)); VR.last=t;
+  if(VR.auto && !VR.drag){
+    VR.tour+=dt*0.00018;
+    VR.ox=Math.sin(VR.tour*Math.PI*2)*0.5;
+    VR.oy=Math.sin(VR.tour*Math.PI*1.3)*0.18;
+  }
+  paintVR();
+  VR.raf=requestAnimationFrame(loopVR);
+}
+
+function paintVR(){
+  var c=vrCanvas; if(!c) return;
+  var stage=$('#vrStage');
+  var W=stage.clientWidth, H=stage.clientHeight;
+  var im=VR.imgs[VR.idx];
+  var dpr=Math.min(1.5, window.devicePixelRatio||1);
+  /* 画布设备像素不超过源图能提供的细节，否则浏览器会把小图插值放大，画面发糊 */
+  if(im && im.naturalWidth){
+    dpr=Math.min(dpr, Math.max(1, sceneBase(im,W,H)*VR.zoom*(im.naturalWidth/W)));
+  }
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){
+    c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
+  }
+  var x=vrCtx;
+  x.setTransform(dpr,0,0,dpr,0,0);
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  x.fillStyle='#0a0a0c'; x.fillRect(0,0,W,H);
+  if(!im||!im.complete||!im.naturalWidth) return;
+  drawScene(x,W,H,im);
+  // 暗角
+  var g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*0.32,W/2,H/2,Math.max(W,H)*0.78);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.55)');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  positionSpots();
+}
+
+/* 源图最多放大到 native 的 1.05 倍，再大就是插值出来的糊图 */
+var VR_MAX_UP=1.05;
+function sceneBase(im,W,H){
+  var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+  var cap=im.naturalWidth*VR_MAX_UP/W;
+  return Math.min(cover, Math.max(cap, 0.4));
+}
+
+function drawScene(x,W,H,im){
+  var base=sceneBase(im,W,H);
+  var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+  var scale=base*VR.zoom;
+  var dw=im.naturalWidth*scale, dh=im.naturalHeight*scale;
+  /* 放大受限后若铺不满舞台，用同图的模糊底补位，不留黑边 */
+  if(dh<H || dw<W){
+    x.save();
+    var bs=cover*1.06;
+    var bw=im.naturalWidth*bs, bh=im.naturalHeight*bs;
+    if('filter' in x) x.filter='blur(26px) brightness(.55)';
+    x.globalAlpha=('filter' in x)?1:.9;
+    x.drawImage(im,(W-bw)/2,(H-bh)/2,bw,bh);
+    x.restore();
+    if(!('filter' in x)){ x.fillStyle='rgba(10,10,12,.72)'; x.fillRect(0,0,W,H); }
+  }
+  var maxX=Math.max(0,(dw-W)/2), maxY=Math.max(0,(dh-H)/2);
+  var ox=VR.ox*maxX, oy=VR.oy*maxY;
+  var dx=(W-dw)/2+ox, dy=(H-dh)/2+oy;
+  x.drawImage(im,dx,dy,dw,dh);
+  return {dx:dx,dy:dy,dw:dw,dh:dh};
+}
+
+function vrZoom(dir){
+  VR.zoom=Math.max(1,Math.min(2.2,VR.zoom+dir*0.24));
+  if(VR.zoom===1){ VR.ox=0; VR.oy=0; }
+  toast('缩放 '+VR.zoom.toFixed(1)+'×');
+}
+
+function vrToggleAuto(){
+  VR.auto=!VR.auto;
+  $('#vrAutoBtn').classList.toggle('on',VR.auto);
+  if(!VR.auto){ VR.ox=0; VR.oy=0; }
+  toast(VR.auto?'自动巡游中':'已停止巡游');
+}
+
+function vrGyro(){
+  if(VR.gyro){ VR.gyro=false; $('#vrGyroBtn').classList.remove('on'); toast('陀螺仪已关闭'); return; }
+  function on(e){
+    if(!VR.gyro) return;
+    var g=(e.gamma||0)/45, b=((e.beta||0)-45)/45;
+    VR.ox=Math.max(-1,Math.min(1,g));
+    VR.oy=Math.max(-1,Math.min(1,b));
+  }
+  if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){
+      if(r==='granted'){ VR.gyro=true; window.addEventListener('deviceorientation',on); $('#vrGyroBtn').classList.add('on'); toast('陀螺仪已开启，转动手机环视'); }
+      else toast('未获得陀螺仪权限');
+    }).catch(function(){ toast('当前环境不支持陀螺仪'); });
+  }else if(window.DeviceOrientationEvent){
+    VR.gyro=true; window.addEventListener('deviceorientation',on); $('#vrGyroBtn').classList.add('on'); toast('陀螺仪已开启，转动手机环视');
+  }else{
+    toast('当前环境不支持陀螺仪');
+  }
+}
+
+/* 拖动 */
+(function bindVRDrag(){
+  function stage(){ return $('#vrStage'); }
+  document.addEventListener('pointerdown',function(e){
+    if(!$('#vrModal').classList.contains('open')) return;
+    if(e.target.closest('.vr-tools')||e.target.closest('.vr-top')||e.target.closest('.vr-shots')||e.target.closest('.vr-spot')) return;
+    VR.drag=true; VR.px=e.clientX; VR.py=e.clientY;
+    VR.auto=false; $('#vrAutoBtn').classList.remove('on');
+  });
+  document.addEventListener('pointermove',function(e){
+    if(!VR.drag) return;
+    var W=stage().clientWidth, H=stage().clientHeight;
+    var im=VR.imgs[VR.idx];
+    if(!im||!im.naturalWidth) return;
+    var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight)*VR.zoom;
+    var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
+    var maxX=Math.max(1,(dw-W)/2), maxY=Math.max(1,(dh-H)/2);
+    VR.ox=Math.max(-1,Math.min(1,VR.ox-(e.clientX-VR.px)/maxX));
+    VR.oy=Math.max(-1,Math.min(1,VR.oy-(e.clientY-VR.py)/maxY));
+    VR.px=e.clientX; VR.py=e.clientY;
+  });
+  document.addEventListener('pointerup',function(){ VR.drag=false; });
+  document.addEventListener('pointercancel',function(){ VR.drag=false; });
+  /* 滚轮缩放 */
+  document.addEventListener('wheel',function(e){
+    if(!$('#vrModal').classList.contains('open')) return;
+    e.preventDefault();
+    VR.zoom=Math.max(1,Math.min(2.2,VR.zoom + (e.deltaY<0?0.12:-0.12)));
+  },{passive:false});
+})();
+
+function closeVR(){
+  $('#vrModal').classList.remove('open');
+  $('#vrModal').setAttribute('aria-hidden','true');
+  document.body.classList.remove('vr-open');
+  VR.drag=false; VR.auto=false;
+  if(VR.raf){ cancelAnimationFrame(VR.raf); VR.raf=0; }
+  if(VR.from==='map'){ go('map'); }
+  else if(currentSite){ openSite(currentSite.id); }
+}
+
+function vrShoot(){
+  var im=VR.imgs[VR.idx];
+  if(!im||!im.naturalWidth){ toast('画面还在加载…'); return; }
+  var stage=$('#vrStage');
+  var sw=stage.clientWidth, sh=stage.clientHeight;
+  /* 取景画布按当前屏幕比例，长边固定 900，避免拉伸与黑边 */
+  var W,H;
+  if(sw>=sh){ W=900; H=Math.max(240,Math.round(900*sh/sw)); }
+  else{ H=900; W=Math.max(240,Math.round(900*sw/sh)); }
+  var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  var x=cv.getContext('2d');
+  var cover=Math.max(sw/im.naturalWidth,sh/im.naturalHeight)*VR.zoom;
+  var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
+  var maxX=Math.max(0,(dw-sw)/2), maxY=Math.max(0,(dh-sh)/2);
+  var cx=(sw-dw)/2+VR.ox*maxX, cy=(sh-dh)/2+VR.oy*maxY;
+  /* 与屏幕 1:1 映射，画满整块画布 */
+  var k=W/sw;
+  x.drawImage(im, cx*k, cy*k, dw*k, dh*k);
+
+  var s=byId(VR.id);
+  var d=new Date();
+  var ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+  var pad=Math.round(W*0.045);
+  var fsName=Math.max(15,Math.round(Math.min(W,H)*0.055));
+  var fsSub=Math.max(10,Math.round(Math.min(W,H)*0.036));
+  var bandH=Math.round(fsName+fsSub+pad*1.6);
+  var g=x.createLinearGradient(0,H-bandH,0,H);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.62)');
+  x.fillStyle=g; x.fillRect(0,H-bandH,W,bandH);
+  x.fillStyle='#fdf6e8'; x.textAlign='left'; x.textBaseline='alphabetic';
+  x.font='700 '+fsName+'px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+  x.fillText(s.name,W-pad-x.measureText(s.name).width,H-pad-fsSub-6);
+  x.font=fsSub+'px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+  x.fillStyle='rgba(253,246,232,.82)';
+  var sub='新旅足迹 · '+ds+' · 视角 '+(VR.idx+1);
+  x.fillText(sub,W-pad-x.measureText(sub).width,H-pad);
+
+  var wasDone=isDone(s);
+  var url=cv.toDataURL('image/jpeg',0.66);
+  state.photo[s.id]=url;
+  if(!state.visited[s.id]) state.visited[s.id]='vr';
+  save();
+  if(!wasDone && isDone(s)){ renderBadges(); setTimeout(function(){ celebrateBadge(s); },1000); }
+
+  var fl=$('#vrFlash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+  var vt=$('#vrToast');
+  vt.textContent=isDone(s)?'已存入护照，本点位完成！':'已存入护照，再答对 2 题即完成';
+  vt.classList.add('on');
+  setTimeout(function(){ vt.classList.remove('on'); },2200);
+}
+
+/* =========================================================
+   答题
+   ========================================================= */
+var quizSite=null, quizAnswers=[];
+function backToSite(){ if(quizSite){ openSite(quizSite.id); } else { go('map'); } }
+
+/* 选项顺序按题目固定打乱，避免正确答案永远排在 A */
+function optOrder(seed,n){
+  var arr=[]; for(var i=0;i<n;i++) arr.push(i);
+  var h=2166136261;
+  for(var k=0;k<seed.length;k++){ h^=seed.charCodeAt(k); h=Math.imul(h,16777619); }
+  var s=h>>>0;
+  for(var j=n-1;j>0;j--){
+    s=(Math.imul(s,1664525)+1013904223)>>>0;
+    var r=s%(j+1), t=arr[j]; arr[j]=arr[r]; arr[r]=t;
+  }
+  return arr;
+}
+
+function openQuiz(id){
+  var s=byId(id); if(!s) return;
+  quizSite=s; quizAnswers=[-1,-1,-1];
+  $('#quizBody').innerHTML=''+
+    '<div class="card">'+
+      '<div class="small muted" style="margin-bottom:14px">'+s.name+' · 共 3 题，答对 2 题即可过关</div>'+
+      '<div id="qlist"></div>'+
+      '<div class="result" id="quizResult" style="display:none"></div>'+
+      '<button class="btn primary block" id="btnSubmit">提交答案</button>'+
+    '</div>';
+  var list=$('#qlist');
+  s.quiz.forEach(function(q,qi){
+    var d=document.createElement('div');
+    d.className='q'; d.setAttribute('data-q',qi);
+    var html='<p><b>'+(qi+1)+'.</b> '+q.q+'</p>';
+    var order=optOrder(s.id+'#'+qi,q.o.length);
+    order.forEach(function(oi,pos){
+      html+='<label class="opt" data-oi="'+oi+'"><span class="k">'+String.fromCharCode(65+pos)+'</span>'+q.o[oi]+'</label>';
+    });
+    html+='<p class="exp">'+q.e+'</p>';
+    d.innerHTML=html;
+    d.addEventListener('click',function(e){
+      var t=e.target.closest('.opt'); if(!t) return;
+      if(d.classList.contains('revealed')) return;
+      $$('.opt',d).forEach(function(x){ x.classList.remove('sel'); });
+      t.classList.add('sel');
+      quizAnswers[qi]=parseInt(t.getAttribute('data-oi'),10);
+    });
+    list.appendChild(d);
+  });
+  $('#btnSubmit').addEventListener('click',submitQuiz);
+  go('quiz');
+}
+
+function submitQuiz(){
+  var s=quizSite; if(!s) return;
+  var btn=$('#btnSubmit');
+  if(btn.dataset.done==='1'){ openSite(s.id); return; }
+  var unanswered=quizAnswers.indexOf(-1);
+  if(unanswered>=0){ toast('还有题目没有作答'); return; }
+  var score=0;
+  $$('.q').forEach(function(d,qi){
+    var q=s.quiz[qi];
+    var right=quizAnswers[qi]===q.a;
+    if(right) score++;
+    d.classList.add('revealed');
+    $$('.opt',d).forEach(function(o){
+      var oi=parseInt(o.getAttribute('data-oi'),10);
+      if(oi===q.a) o.classList.add('right');
+      else if(quizAnswers[qi]===oi) o.classList.add('wrong');
+      o.style.pointerEvents='none';
+    });
+  });
+  var wasDone=isDone(s);
+  state.score[s.id]=Math.max(state.score[s.id]||0,score);
+  if(score>=2) state.quiz[s.id]=Math.max(state.quiz[s.id]||0,score);
+  save();
+  if(!wasDone && isDone(s)){ renderBadges(); setTimeout(function(){ celebrateBadge(s); },700); }
+  var r=$('#quizResult');
+  r.style.display='block';
+  var done=isDone(s);
+  if(score>=2){
+    r.innerHTML='答对 <b>'+score+'</b> 题，闯关通过！<br><span class="muted small">'+
+      (done?'印章与留影均已收入护照':'还差一张 VR 实景留影，去实景里拍一张即可盖章')+'</span>';
+  }else{
+    r.innerHTML='答对 <b>'+score+'</b> 题，还差一点。<br><span class="muted small">再试一次，答对 2 题即可过关</span>';
+  }
+  btn.textContent='返回点位';
+  btn.dataset.done='1';
+}
+
+/* =========================================================
+   护照
+   ========================================================= */
+function renderPassport(){
+  $('#passportName').textContent='持照人 · '+(state.name||'未署名')+'　已完成 '+doneCount()+'/12';
+  var grid=$('#sealgrid'); grid.innerHTML='';
+  SITES.forEach(function(s){
+    var on=isDone(s), ph=state.photo[s.id];
+    var d=document.createElement('div');
+    d.className='sealcell'+(on?' on':'')+(ph?' has-photo':'');
+    var inner='';
+    if(ph){ inner+='<img class="ph" src="'+ph+'" alt="'+s.short+' 留影"><div class="shade"></div>'; }
+    inner+='<div class="ch">'+(on?s.ch:(state.quiz[s.id]>=2?'印':'?'))+'</div>';
+    inner+='<div class="nm">'+s.short+'</div>';
+    d.innerHTML=inner;
+    if(ph){
+      d.style.cursor='pointer';
+      d.addEventListener('click',function(){ previewPhoto(s,ph); });
+    }
+    grid.appendChild(d);
+  });
+  renderBadges();
+}
+
+/* ---------------- 徽章墙 ---------------- */
+function renderBadges(){
+  var grid=$('#badgeGrid'); if(!grid) return;
+  grid.innerHTML='';
+  var on=0;
+  SITES.forEach(function(s){
+    var got=isDone(s);
+    if(got) on++;
+    var d=document.createElement('div');
+    d.className='badge'+(got?' on':'');
+    d.setAttribute('title',s.name+(got?' · 已点亮':' · 未点亮'));
+    d.innerHTML='<img src="'+(BADGE_DATA[s.id]||'')+'" alt="'+s.short+' 徽章">'+
+                '<span>'+s.short+'</span>';
+    if(got){
+      d.addEventListener('click',function(){ openBadge(s); });
+    }
+    grid.appendChild(d);
+  });
+  var c=$('#badgeCount'); if(c) c.textContent=on+' / 12';
+}
+
+function celebrateBadge(s){
+  var m=$('#badgePop');
+  if(!m){
+    m=document.createElement('div'); m.id='badgePop';
+    m.innerHTML='<div class="bp"><div class="bp-ring"><img id="bpImg" alt="纪念徽章"></div>'+
+      '<div class="bp-k">徽 章 点 亮</div><div class="bp-n" id="bpName"></div>'+
+      '<div class="bp-d" id="bpDesc"></div>'+
+      '<div class="bp-b"><button class="btn primary block" onclick="closeCelebrate()">收 入 徽 章 墙</button></div></div>';
+    m.addEventListener('click',function(e){ if(e.target===m) closeCelebrate(); });
+    document.body.appendChild(m);
+  }
+  $('#bpImg').src=BADGE_DATA[s.id]||'';
+  $('#bpName').textContent=s.no+' · '+s.name;
+  $('#bpDesc').textContent=s.district+'。已收入徽章墙（'+doneCount()+' / 12），集满十二枚即可写青年学习结业书。';
+  m.classList.add('open');
+  if(celebrateTimer) clearTimeout(celebrateTimer);
+  celebrateTimer=setTimeout(closeCelebrate,4600);
+}
+function closeCelebrate(){ var m=$('#badgePop'); if(m) m.classList.remove('open'); if(celebrateTimer){ clearTimeout(celebrateTimer); celebrateTimer=0; } }
+var celebrateTimer=0;
+
+function openBadge(s){
+  var m=$('#badgeModal');
+  $('#badgeBig').src=BADGE_DATA[s.id]||'';
+  $('#badgeName').textContent=s.no+' · '+s.short;
+  $('#badgeDesc').textContent=s.name+'。完成该点位「答对 2 题 + VR 留影」后点亮。';
+  m.classList.add('open');
+}
+function closeBadge(){ $('#badgeModal').classList.remove('open'); }
+
+function previewPhoto(s,url){
+  var m=document.createElement('div');
+  m.style.cssText='position:fixed;inset:0;z-index:150;background:rgba(10,8,6,.92);display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:14px';
+  m.innerHTML='<img src="'+url+'" style="max-width:100%;max-height:78vh;border-radius:8px;border:6px solid #fdf6e8;box-shadow:0 20px 60px rgba(0,0,0,.6)">'+
+              '<div style="color:#f4ead3;font-size:13px;letter-spacing:2px">'+s.name+' · VR 实景留影</div>'+
+              '<div style="color:rgba(244,234,211,.6);font-size:12px">点击任意处关闭</div>';
+  m.addEventListener('click',function(){ document.body.removeChild(m); });
+  document.body.appendChild(m);
+}
+
+/* =========================================================
+   证书
+   ========================================================= */
+function loadBadgeImgs(cb){
+  var got=0, out={};
+  SITES.forEach(function(s){
+    var im=new Image();
+    im.onload=im.onerror=function(){ out[s.id]=im; if(++got===SITES.length) cb(out); };
+    im.src=BADGE_DATA[s.id]||'';
+    if(!BADGE_DATA[s.id]){ im.onerror(); }
+  });
+}
+function genCert(){
+  var name=($('#nameInput').value||state.name||'').trim();
+  if(!name){ toast('请先填写姓名'); return; }
+  state.name=name; save();
+  loadBadgeImgs(renderCert);
+}
+function renderCert(BADGE_IMGS){
+  var name=(state.name||'').trim();
+  var n=doneCount();
+
+  var W=900,H=1240;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
+  var x=c.getContext('2d');
+
+  var g=x.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#fbf4e3'); g.addColorStop(.55,'#f4ead3'); g.addColorStop(1,'#eee0c2');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+
+  x.globalAlpha=.05;
+  for(var i=0;i<2600;i++){
+    x.fillStyle=i%2?'#8a6f45':'#ffffff';
+    x.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);
+  }
+  x.globalAlpha=1;
+
+  x.strokeStyle='#a8322d'; x.lineWidth=3; x.strokeRect(34,34,W-68,H-68);
+  x.lineWidth=1; x.strokeRect(46,46,W-92,H-92);
+
+  drawStar(x,W/2,120,24,'#a8322d');
+
+  var ff='"STKaiti","KaiTi","楷体","STXingkai","Songti SC","STSong",serif';
+  x.fillStyle='#87241f';
+  x.font='700 52px '+ff;
+  x.textAlign='center'; x.textBaseline='middle';
+  x.fillText('青 年 学 习 结 业 书',W/2,206);
+
+  x.fillStyle='#6b5a45';
+  x.font='20px '+ff;
+  x.fillText('淮 安 红 色 研 学 护 照',W/2,262);
+
+  x.strokeStyle='#d9c7a4'; x.lineWidth=1;
+  x.beginPath(); x.moveTo(120,300); x.lineTo(W-120,300); x.stroke();
+
+  x.textAlign='left';
+  x.fillStyle='#2a2118';
+  x.font='22px '+ff;
+  x.fillText('持 照 人',120,356);
+  var ns=40;
+  x.fillStyle='#87241f';
+  x.font='700 '+ns+'px '+ff;
+  while(ns>22 && x.measureText(name).width>360){ ns-=2; x.font='700 '+ns+'px '+ff; }
+  x.fillText(name,300,356);
+
+  x.font='20px '+ff;
+  x.fillStyle='#2a2118';
+  x.fillText('兹证明该同学已完成「新旅足迹」淮安红色研学',120,416);
+  x.fillText('课程 '+n+' 处点位的实景环视、闯关与留影，',120,452);
+  x.fillText('考核合格，准予结业，特发此书，以志纪念。',120,488);
+
+  var cols=4, rows=3, cw=150, chh=130;
+  var startX=(W-cols*cw)/2+10, startY=540;
+  var canFilter=(function(){ x.filter='grayscale(1)'; var ok=(x.filter==='grayscale(1)'); x.filter='none'; return ok; })();
+  SITES.forEach(function(s,i){
+    var cx=startX+(i%cols)*cw+cw/2;
+    var cy=startY+Math.floor(i/cols)*chh+40;
+    var on=isDone(s);
+    var R=38, bi=BADGE_IMGS && BADGE_IMGS[s.id];
+    x.save();
+    x.translate(cx,cy);
+    x.rotate(-.06+ (i%3)*.05);
+    if(bi && bi.naturalWidth){
+      x.save();
+      x.beginPath(); x.arc(0,0,R,0,Math.PI*2); x.closePath(); x.clip();
+      if(on){ x.globalAlpha=1; if(canFilter) x.filter='none'; }
+      else { x.globalAlpha=.42; if(canFilter) x.filter='grayscale(1) brightness(.78) contrast(.92)'; }
+      x.drawImage(bi,-R,-R,R*2,R*2);
+      x.restore();
+    } else {
+      x.beginPath(); x.arc(0,0,R,0,Math.PI*2); x.fillStyle='#efe4cb'; x.fill();
+    }
+    x.beginPath(); x.arc(0,0,R+2,0,Math.PI*2);
+    x.strokeStyle=on?'rgba(168,50,45,.92)':'rgba(170,150,116,.7)';
+    x.lineWidth=on?2.6:1.3;
+    if(!on) x.setLineDash([4,4]);
+    x.stroke(); x.setLineDash([]);
+    if(on){
+      x.beginPath(); x.arc(0,0,R+6,0,Math.PI*2);
+      x.strokeStyle='rgba(168,50,45,.3)'; x.lineWidth=1; x.stroke();
+    }
+    x.font='12px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+    x.textAlign='center'; x.textBaseline='middle';
+    x.fillStyle=on?'#6b5a45':'#b3a488';
+    x.fillText(s.short,0,R+22);
+    x.restore();
+  });
+
+  x.textAlign='left';
+  x.fillStyle='#6b5a45';
+  x.font='18px '+ff;
+  var d=new Date();
+  var ds=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';
+  x.fillText('签发日期：'+ds,120,H-150);
+  x.fillText('签发：新旅足迹 · 淮安红色研学',120,H-116);
+
+  x.save();
+  x.translate(W-190,H-150);
+  x.rotate(-.18);
+  x.beginPath(); x.arc(0,0,62,0,Math.PI*2);
+  x.strokeStyle='rgba(168,50,45,.75)'; x.lineWidth=4; x.stroke();
+  x.beginPath(); x.arc(0,0,52,0,Math.PI*2);
+  x.strokeStyle='rgba(168,50,45,.55)'; x.lineWidth=1; x.stroke();
+  x.fillStyle='rgba(168,50,45,.85)';
+  x.font='700 15px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+  x.textAlign='center'; x.textBaseline='middle';
+  x.fillText('新旅足迹',0,-14);
+  x.font='700 22px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+  x.fillText('淮安',0,14);
+  x.restore();
+
+  var url=c.toDataURL('image/png');
+  var pv=$('#certPreview'); if(pv) pv.style.display='none';
+  $('#certHolder').innerHTML='<img src="'+url+'" alt="青年学习结业书">';
+  $('#certTip').style.display='block';
+  var a=document.createElement('a');
+  a.href=url; a.download='青年学习结业书-'+name+'.png';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast('结业书已生成，展读总理的信');
+  setTimeout(function(){ openLetter(); },900);
+}
+
+function drawStar(ctx,cx,cy,r,color){
+  ctx.save(); ctx.beginPath();
+  for(var i=0;i<10;i++){
+    var ang=-Math.PI/2+i*Math.PI/5;
+    var rr=i%2?r*.42:r;
+    var px=cx+Math.cos(ang)*rr, py=cy+Math.sin(ang)*rr;
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  }
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
+}
+
+/* =========================================================
+   演示 / 重置
+   ========================================================= */
+function demoFill(){
+  toast('正在生成演示留影…');
+  var ids=SITES.map(function(s){ return s.id; });
+  var pending=ids.length;
+  ids.forEach(function(id){
+    var list=shotsOf(byId(id));
+    if(!list.length){ pending--; return; }
+    var im=new Image();
+    im.onload=function(){
+      var cv=document.createElement('canvas'); cv.width=900; cv.height=600;
+      var x=cv.getContext('2d');
+      var cover=Math.max(900/im.naturalWidth,600/im.naturalHeight);
+      var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
+      x.drawImage(im,(900-dw)/2,(600-dh)/2,dw,dh);
+      var g=x.createLinearGradient(0,480,0,600);
+      g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.6)');
+      x.fillStyle=g; x.fillRect(0,480,900,120);
+      x.fillStyle='#fdf6e8';
+      x.font='700 28px "Songti SC","STSong","Noto Serif SC","SimSun",serif';
+      x.textAlign='right';
+      x.fillText(byId(id).name,860,562);
+      state.photo[id]=cv.toDataURL('image/jpeg',0.7);
+      state.quiz[id]=3; state.score[id]=3; state.visited[id]='demo';
+      pending--;
+      if(pending<=0){ save(); toast('已点亮全部 12 个点位'); renderHome(); if(currentPage==='map') renderMap(); if($('#page-site').classList.contains('active')) openSite(currentSite.id); }
+    };
+    im.onerror=function(){ pending--; if(pending<=0){ save(); renderHome(); if(currentPage==='map') renderMap(); } };
+    im.src=list[0];
+  });
+}
+function resetAll(){
+  state={name:'',visited:{},quiz:{},photo:{},score:{}};
+  save(); toast('进度已重置'); renderHome(); clearSel();
+  if(currentPage==='map') renderMap();
+  if($('#page-passport').classList.contains('active')) renderPassport();
+}
+
+/* =========================================================
+   总理的一封信
+   ========================================================= */
+function openLetter(){
+  var b=$('#letterBody');
+  if(!b.dataset.on){
+    var html='';
+    LETTER.forEach(function(p,i){
+      html+='<p'+(i===0?' class="lead"':'')+'>'+p+'</p>';
+    });
+    b.innerHTML=html; b.dataset.on='1';
+  }
+  $('#letterModal').classList.add('open');
+  var l=$('.letter',$('#letterModal')); if(l) l.scrollTop=0;
+}
+function closeLetter(){ $('#letterModal').classList.remove('open'); }
+
+/* =========================================================
+   入场：用户提供的原片视频（红色主题入场动效.mp4）
+   画面像素与 AAC 音轨均来自原文件，仅转码为网页兼容的
+   H.264；不另行仿画。首屏满铺首帧，点「背上行囊」后带
+   原音效播放，播完自动进入；右上角可跳过。重看时同样
+   在点击手势内直接播放。
+   ========================================================= */
+function introVid(){ return $('#introVideo'); }
+function startJourney(){
+  var v=introVid(), b=$('#introEnter');
+  if(!v){ enterApp(); return; }
+  if(b) b.style.display='none';
+  try{ v.currentTime=0; }catch(e){}
+  var pr=v.play();
+  if(pr&&pr.catch) pr.catch(function(){
+    if(b) b.style.display='';
+    toast('请再点一次「背上行囊」播放入场影片');
+  });
+}
+function enterApp(skip){
+  var el=$('#intro');
+  if(!el||el.classList.contains('leaving')||el.classList.contains('gone')) return;
+  var v=introVid(); if(v){ try{ v.pause(); }catch(e){} }
+  el.classList.add('leaving');
+  try{ sessionStorage.setItem('xl_intro','1'); }catch(e){}
+  setTimeout(function(){ el.classList.add('gone'); document.body.classList.remove('intro-open'); },720);
+  if(!skip) setTimeout(function(){ toast('路上小心，慢慢看'); },900);
+}
+function replayIntro(){
+  var el=$('#intro'); if(!el) return;
+  el.classList.remove('gone','leaving');
+  document.body.classList.add('intro-open');
+  var b=$('#introEnter'); if(b) b.style.display='';
+  startJourney();
+}
+function initIntro(){
+  var seen=false;
+  try{ seen=sessionStorage.getItem('xl_intro')==='1'; }catch(e){}
+  var el=$('#intro');
+  var v=introVid();
+  if(v){
+    v.addEventListener('ended',function(){ enterApp(); });
+    v.addEventListener('error',function(){ enterApp(true); });
+  }
+  if(seen&&el){ el.classList.add('gone'); return; }
+  document.body.classList.add('intro-open');
+}
+
+/* =========================================================
+   启动
+   ========================================================= */
+load();
+renderHome();
+renderMap();
+initIntro();
+</script>
+</body>
+</html>
