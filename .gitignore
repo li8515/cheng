@@ -17,3 +17,6 @@ Desktop.ini
 .DS_Store
 *.bak
 *~
+
+# wrangler 本地缓存
+.wrangler/

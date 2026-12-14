@@ -1,0 +1,36 @@
+const http=require('http');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const getJson=u=>new Promise((res,rej)=>http.get(u,r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>res(JSON.parse(d)))}).on('error',rej));
+(async()=>{
+ const l=await getJson('http://127.0.0.1:9333/json');const p=l.find(t=>t.type==='page');
+ const ws=new globalThis.WebSocket(p.webSocketDebuggerUrl);
+ await new Promise((r,j)=>{ws.addEventListener('open',r);ws.addEventListener('error',j)});
+ let id=0;const pend={};const errs=[];
+ ws.addEventListener('message',e=>{const o=JSON.parse(e.data);if(o.id&&pend[o.id]){pend[o.id](o);delete pend[o.id]}
+  if(o.method==='Runtime.exceptionThrown')errs.push('EXC');
+  if(o.method==='Runtime.consoleAPICalled'&&o.params.type==='error')errs.push('ERR')});
+ const send=(m,pp={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method:m,params:pp}))});
+ const ev=e=>send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true}).then(r=>r.result&&r.result.result?r.result.result.value:undefined);
+ await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
+ await send('Network.setCacheDisabled',{cacheDisabled:true});
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:'http://127.0.0.1:8123/index.html?v='+Date.now()});
+ await sleep(14000);
+ console.log('SITES:',await ev(`typeof SITES!=='undefined'?SITES.length:'未加载'`));
+ console.log('内联图片:',await ev(`PHOTO_DATA.zel[0].slice(0,30)`));
+ await ev(`document.getElementById('intro').classList.add('gone')`);
+ const o=JSON.parse(await ev(`(function(){return new Promise(function(res){openVR('zel',2);var t=0,iv=setInterval(function(){t++;
+   var im=VR.imgs&&VR.imgs[2];
+   if(im&&im.naturalWidth){clearInterval(iv);paintVR();var st=document.getElementById('vrStage');
+     res(JSON.stringify({nw:im.naturalWidth,nh:im.naturalHeight,base:+sceneBase(im,st.clientWidth,st.clientHeight).toFixed(3)}));
+   }else if(t>50){clearInterval(iv);res(JSON.stringify({err:1}))}},200)})})()`));
+ console.log('单文件版 VR:',JSON.stringify(o));
+ await ev(`demoFill()`);await sleep(2500);
+ await ev(`go('cert')`);await sleep(400);
+ await ev(`document.getElementById('nameInput').value='李成'`);
+ await ev(`genCert()`);await sleep(2600);
+ const du=await ev(`(document.querySelector('#certHolder img')||{}).src||''`);
+ console.log('结业书:',du.startsWith('data:image/png;base64,')?'导出成功':'失败');
+ console.log('JS 错误:',errs.length?errs.length:'none');
+ ws.close();
+})().catch(e=>{console.error('FATAL',e.message);process.exit(1)});

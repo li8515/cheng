@@ -42,8 +42,13 @@ $posterPath = Join-Path $root "assets\intro_poster.webp"
 if (-not (Test-Path $introPath)) { throw "assets\intro.mp4 not found" }
 if (-not (Test-Path $posterPath)) { throw "assets\intro_poster.webp not found" }
 
+$kaiPath  = Join-Path $root "assets\fonts\kai-subset.woff2"
+$songPath = Join-Path $root "assets\fonts\song-subset.woff2"
+if (-not (Test-Path $kaiPath))  { throw "assets\fonts\kai-subset.woff2 not found" }
+if (-not (Test-Path $songPath)) { throw "assets\fonts\song-subset.woff2 not found" }
+
 $tpl = [IO.File]::ReadAllText($tplPath, [Text.Encoding]::UTF8)
-foreach ($ph in @('__PHOTOS__','__BADGES__','__INTRO_VIDEO__','__INTRO_POSTER__')) {
+foreach ($ph in @('__PHOTOS__','__BADGES__','__INTRO_VIDEO__','__INTRO_POSTER__','__FONT_KAI__','__FONT_SONG__')) {
   if ($tpl.IndexOf($ph) -lt 0) { throw "placeholder $ph missing" }
 }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -89,6 +94,8 @@ if (-not $DistOnly) {
   $out = $tpl.Replace("__PHOTOS__", $photos).Replace("__BADGES__", $badges)
   $out = $out.Replace("__INTRO_VIDEO__", "data:video/mp4;base64," + $introB64)
   $out = $out.Replace("__INTRO_POSTER__", "data:image/webp;base64," + $posterB64)
+  $out = $out.Replace("__FONT_KAI__",  "data:font/woff2;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($kaiPath)))
+  $out = $out.Replace("__FONT_SONG__", "data:font/woff2;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($songPath)))
   [IO.File]::WriteAllText($outPath, $out, $utf8)
   Write-Output ("index.html written: " + [int]((Get-Item $outPath).Length / 1024) + " KB")
 }
@@ -133,10 +140,17 @@ if (-not $NoDist) {
 
   Copy-Item $introPath (Join-Path $dist "assets\intro.mp4") -Force
   Copy-Item $posterPath (Join-Path $dist "assets\intro_poster.webp") -Force
+  $distFonts = Join-Path $dist "assets\fonts"
+  New-Item -ItemType Directory -Force -Path $distFonts | Out-Null
+  Copy-Item $kaiPath  (Join-Path $distFonts "kai-subset.woff2") -Force
+  Copy-Item $songPath (Join-Path $distFonts "song-subset.woff2") -Force
+  Copy-Item (Join-Path $root "assets\fonts\LICENSE-OFL.txt") (Join-Path $distFonts "LICENSE-OFL.txt") -Force
 
   $outR = $tpl.Replace("__PHOTOS__", $sbR.ToString()).Replace("__BADGES__", $sbB.ToString())
   $outR = $outR.Replace("__INTRO_VIDEO__", "assets/intro.mp4")
   $outR = $outR.Replace("__INTRO_POSTER__", "assets/intro_poster.webp")
+  $outR = $outR.Replace("__FONT_KAI__",  "assets/fonts/kai-subset.woff2")
+  $outR = $outR.Replace("__FONT_SONG__", "assets/fonts/song-subset.woff2")
   [IO.File]::WriteAllText((Join-Path $dist "index.html"), $outR, $utf8)
 
   $htmlKb = [int]((Get-Item (Join-Path $dist "index.html")).Length / 1024)

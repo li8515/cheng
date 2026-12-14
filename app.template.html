@@ -618,6 +618,36 @@ body.map-open #app{max-width:min(1720px,96vw);padding:0}
   .intro-video{object-fit:contain}
 }
 
+/* 移动端字体：安卓没有楷体/宋体，会回退成黑体，与桌面端完全两个样子。
+   内嵌开源子集（霞鹜文楷 + 思源宋体，SIL OFL，见 assets/fonts/LICENSE-OFL.txt）。
+   只在移动端覆盖，桌面端仍走系统字体，外观不变。 */
+@font-face{font-family:'XLF Kai';src:url(__FONT_KAI__) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'XLF Song';src:url(__FONT_SONG__) format('woff2');font-weight:100 900;font-display:swap}
+@media (max-width:900px){
+  :root{--kai:'XLF Kai',"STXingkai","KaiTi",serif;--song:'XLF Song',"SimSun",serif}
+  body{font-family:'XLF Song',"SimSun",serif}
+}
+
+/* 竖屏入场：横幅影片不再拉成全屏后留大片空白，改为「影片 + 标题 + 按钮」三段均匀分布 */
+.intro-brand{display:none;position:relative;z-index:4;text-align:center;color:#f3cf74;flex:0 0 auto}
+.intro-brand .ib-year{font-family:var(--kai);font-size:12px;letter-spacing:.42em;color:rgba(243,207,116,.72)}
+.intro-brand .ib-title{font-family:var(--kai);font-size:40px;font-weight:700;letter-spacing:.16em;
+  margin:10px 0 0;color:#f7e3b4;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.intro-brand .ib-rule{width:150px;height:2px;margin:12px auto 0;
+  background:linear-gradient(90deg,transparent,#e0b45c,transparent)}
+.intro-brand .ib-sub{font-family:var(--kai);font-size:13px;letter-spacing:.34em;margin-top:12px;color:rgba(247,227,180,.82)}
+@media (orientation:portrait) and (max-width:900px){
+  #intro{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+    padding:64px 0 calc(30px + env(safe-area-inset-bottom))}
+  #intro::before{filter:blur(30px) brightness(.40)}
+  .intro-video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;
+    object-fit:cover;flex:0 0 auto;
+    border-top:1px solid rgba(240,201,106,.4);border-bottom:1px solid rgba(240,201,106,.4);
+    box-shadow:0 16px 44px rgba(0,0,0,.5)}
+  .intro-cta{position:relative;padding:0;margin:0;flex:0 0 auto}
+  .intro-brand{display:block}
+}
+
 /* 点位页宽屏双栏 */
 @media (min-width:901px){
   #page-site .site-hero{aspect-ratio:21/9;max-height:430px}
@@ -723,6 +753,12 @@ body.map-open #app{max-width:min(1720px,96vw);padding:0}
 <div id="intro" aria-hidden="true">
   <video id="introVideo" class="intro-video" src="__INTRO_VIDEO__" poster="__INTRO_POSTER__"
          playsinline webkit-playsinline preload="metadata"></video>
+  <div class="intro-brand">
+    <div class="ib-year">一 九 三 五 — 二 〇 二 六</div>
+    <div class="ib-title">新 旅 足 迹</div>
+    <div class="ib-rule"></div>
+    <div class="ib-sub">淮 安 红 色 研 学 护 照</div>
+  </div>
   <div class="intro-cta" id="introCta">
     <button id="introEnter" class="intro-play" onclick="startJourney()">背 上 行 囊<span>点 击 播 放 入 场 影 片</span></button>
   </div>
@@ -1176,9 +1212,10 @@ var BADGE_DATA = __BADGES__;
 var SPOTS = {
   zel: [
     [{x:.71,y:.55,t:'桃花垠与湖心岛',d:'纪念馆坐落在淮安北门外的桃花垠，馆区约 40 万平方米，七成是水面，由纪念岛、三个人工湖和环湖绿地组成。主馆、附馆、铜像广场与仿西花厅沿南北中轴线依次展开，远看像一座浮在水上的纪念园。馆名由邓小平题写，1992 年建成开放，现为全国爱国主义教育示范基地、国家一级博物馆。'}],
-    [{x:.50,y:.45,t:'主馆正面',d:'主馆高 26 米，与南京中山陵、雨花台烈士纪念馆属同一等级高度。外观方形基台、四坡顶，内部呈八角；四根花岗岩石柱，寓意周恩来生前四次提出实现「四个现代化」的设想。底层为影视厅，二层是瞻仰大厅，三层观景台可俯瞰整个馆区与水面，附馆则是《人民总理周恩来》生平陈列。馆区七成是水面，主馆与附馆之间以长廊相连。'}],
-    [{x:.50,y:.42,t:'瞻仰大厅',d:'沿南侧 51 级台阶拾级而上便是瞻仰大厅。51 级台阶，对应 1949 年新中国成立时周恩来 51 岁出任总理，此后他一当总理就是 26 年。厅内正中安放汉白玉坐像，四周墙面是表现他生平重大时刻的浮雕，顶部天光落下，把整座厅照得很静。来的人多半会在像前站一会儿，很少说话。'}],
-    [{x:.50,y:.45,t:'汉白玉坐像',d:'坐像由汉白玉雕成，连基座高 4.7 米，取周恩来晚年的形象——目光平视前方，神态安详，是国内较大的周恩来全身坐姿塑像。蓝色天棚把天光引到像前，四周以鲜花、盆景簇拥。每年 3 月 5 日总理诞辰、1 月 8 日逝世纪念日，都会有人从淮安的巷子里走来，在像前放上一束花。像前的鲜花与盆景，由馆区工作人员每日更换。'}]
+    [{x:.24,y:.33,t:'主馆与湖景',d:'主馆高 26 米，与南京中山陵、雨花台烈士纪念馆属同一等级高度。外观方形基台、四坡顶，内部呈八角；四根花岗岩石柱，寓意周恩来生前四次提出实现「四个现代化」的设想。底层为影视厅，二层是瞻仰大厅，三层观景台可俯瞰整个馆区与水面，附馆则是《人民总理周恩来》生平陈列。馆区七成是水面，主馆与附馆之间以长廊相连。这张是 2026 年 12 月 1 日的实拍，冬日水杉转红，湖面平静。'}],
+    [{x:.42,y:.30,t:'主馆正面',d:'主馆高 26 米，外观方形基台、四坡顶，内部呈八角；四根花岗岩石柱，寓意周恩来生前四次提出实现「四个现代化」的设想。沿南侧 51 级台阶拾级而上便是瞻仰大厅，51 级对应 1949 年新中国成立时周恩来 51 岁出任总理，此后他一当总理就是 26 年。底层为影视厅，二层瞻仰大厅，三层观景台可俯瞰整个馆区与水面。'}],
+    [{x:.49,y:.60,t:'邓小平题馆名',d:'门额「周恩来纪念馆」六字为邓小平题写，金色行书嵌在白色花岗石墙面上。纪念馆 1988 年 3 月兴建，1992 年落成对外开放，由东南大学齐康教授总设计，曾获国家设计大奖与建筑工程鲁班奖。现为全国爱国主义教育示范基地、国家一级博物馆。'}],
+    [{x:.47,y:.55,t:'生平业绩陈列馆',d:'主馆北侧的附馆即生平业绩陈列馆，外形如一本缓缓翻开的史册。馆内《人民总理周恩来》基本陈列按生平分为多个部分，展出照片、文献与实物；馆区中轴线上另有仿中南海西花厅、岚山诗碑、海棠林等纪念设施。周恩来铜像广场在附馆北侧，铜像总高 7.8 米，取总理六十多岁深入基层与群众交谈的瞬间。'}]
   ],
   guju: [
     [{x:.50,y:.42,t:'故居门楼',d:'驸马巷 7 号，青砖小瓦的门楼并不起眼，门匾「周恩来同志故居」由邓小平题写。1898 年 3 月 5 日，周恩来出生在这座院子里，在这里长到 12 岁，北上求学后便再没回过淮安。故居是典型的明清苏北民居，也是淮安全城最安静的一处纪念地——巷子窄，大巴进不来，来的人多是步行。'}],
@@ -1202,13 +1239,13 @@ var SPOTS = {
   ],
   suwan: [
     [{x:.50,y:.45,t:'旧址门额',d:'门额「苏皖边区政府旧址」，位于清江浦区淮海南路 30 号。1945 年 11 月，苏皖边区政府在淮阴（今淮安）成立，李一氓任主席，是抗战胜利后在江苏境内建立的一个大型行政区政权。边区政府在此推行减租减息、恢复生产、兴办学校，也发行自己的货币与报刊。纪念馆于 1986 年元旦对外开放。'}],
-    [{x:.50,y:.50,t:'边区政府大门',d:'院落是清末民初的砖木建筑，青砖小瓦、前后数进。边区政府在此办公时，辖苏、皖、豫三省 73 个县市、人口约 2500 万。这些房子原先并不要紧，是一段短暂而特殊的行政史把它们留在了淮安城里。院内保留着办公室与会议室的复原陈列，走进去，能看出那是一所旧宅院被临时改成的机关。'}],
-    [{x:.46,y:.50,t:'边区陈列',d:'陈列分政治、军事、经济、文化几部分，展出边区施政纲领、公文、货币、报刊与支前实物。边币、粮票、印刷版，是那段时期苏北乡村经济生活的直接证据。1946 年下半年战局变化，边区政府撤离淮阴，前后存在不足一年。展线不长，但每件东西背后都是一个具体的年份。展柜旁的复原场景里，桌上摊开的仍是当年的公文样式。'}]
+    [{x:.55,y:.48,t:'边区基本陈列',d:'陈列分政治、军事、经济、文化几部分，展出边区施政纲领、公文、货币、报刊与支前实物。边币、粮票、印刷版，是那段时期苏北乡村经济生活的直接证据。边区政府在此办公时，辖苏、皖、豫三省 73 个县市、人口约 2500 万。1946 年下半年战局变化，边区政府撤离淮阴，前后存在不足一年。展线不长，但每件东西背后都是一个具体的年份。'}],
+    [{x:.66,y:.60,t:'战斗场景复原',d:'展柜旁的复原场景，以沙盘与人物塑像再现当年战斗：背景是城墙与硝烟，前景是指挥员与战士。院落本身是清末民初的砖木建筑，青砖小瓦、前后数进，原先并不要紧，是一段短暂而特殊的行政史把它们留在了淮安城里。院内保留着办公室与会议室的复原陈列，走进去，能看出那是一所旧宅院被临时改成的机关。'}]
   ],
   liulaozhuang: [
     [{x:.52,y:.32,t:'八十二烈士纪念碑',d:'碑高 19.43 米，取 1943 年之意；碑体如两支架立的钢枪，与大理石底座合起来构成「八二」字样；塔基三座平台共 18 级台阶，寓意 3 月 18 日。1943 年 3 月 18 日，新四军第三师第七旅第十九团第二营四连的 82 名官兵，在刘老庄为掩护淮海区党政军领导机关转移，与日伪军血战一天，连续打退敌人 5 次进攻，最后全部牺牲。'}],
-    [{x:.50,y:.30,t:'纪念广场',d:'陵园始建于 1955 年，占地约 480 亩，是苏北规模最大的烈士纪念地之一。广场北端立着八十二烈士纪念碑，两翼是花坛与红旗造型，四周环以碑廊。每年清明和 3 月 18 日前后，淮安的学校、部队和机关都会来此祭扫。广场很开阔，风从田里一直吹过来——刘老庄周边至今仍是庄稼地。'}],
-    [{x:.50,y:.50,t:'纪念林石',d:'「刘老庄八十二烈士纪念林」石刻后面，栽着 82 棵青松，象征 82 位牺牲的战士。园内另有烈士墓区与纪念馆陈列，1943 年那场战斗就发生在村外的坟地一带，如今是平整的绿地与松柏。刘老庄连这个番号此后一直保留下来，成为人民军队中以连队命名的英雄集体。每年 3 月 18 日前后，陵园会在碑前举行纪念活动。'}]
+    [{x:.30,y:.35,t:'「砥柱」主题雕塑',d:'纪念园内的「砥柱」群雕，塑造的是 1943 年 3 月 18 日刘老庄战斗中浴血阻击的新四军战士。当天，新四军第三师第七旅第十九团第二营四连的 82 名官兵，为掩护淮海区党政军领导机关转移，与日伪军血战一天，连续打退敌人 5 次进攻，最后全部牺牲。雕塑以「砥柱」为名，取「中流砥柱」之意——一个连队顶住了整场进攻。刘老庄连这个番号此后一直保留下来，成为人民军队中以连队命名的英雄集体。'}],
+    [{x:.60,y:.57,t:'八十二烈士纪念馆',d:'陵园始建于 1955 年，占地约 480 亩，是苏北规模最大的烈士纪念地之一。纪念馆陈列战斗经过、烈士遗物与烈士名录，园内另有烈士墓区与纪念林，栽着 82 棵青松，象征 82 位牺牲的战士。1943 年那场战斗就发生在村外的坟地一带，如今是平整的绿地与松柏。每年清明和 3 月 18 日前后，淮安的学校、部队和机关都会来此祭扫。'}]
   ],
   cheqiao: [
     [{x:.62,y:.30,t:'纪念塔',d:'车桥战役纪念塔立在陵园中央，塔身镌刻「车桥战役烈士永垂不朽」。1944 年 3 月，新四军第一师在粟裕等指挥下发起车桥战役，以一部攻坚车桥、主力于外围打援，一举攻克车桥据点，歼灭大批日伪军。此役被视为华中敌后战场由防御转入反攻的重要标志。陵园在淮安区车桥镇，镇子至今保留着当年的老街格局。'}],
@@ -1227,8 +1264,8 @@ var SPOTS = {
   ],
   guantianpei: [
     [{x:.46,y:.33,t:'关天培画像',d:'正厅悬挂关天培朝服画像，两侧展柜陈列祠史与虎门之战资料。关天培（1781—1841），字仲因，号滋圃，江苏淮安山阳人，清代广东水师提督。他在任上整顿海防、修筑炮台、严缉走私，与林则徐在广东禁烟抗英配合最密。画像中的朝服与顶戴是清代武官的正式装束，常年悬挂，颜色已经沉下来。'}],
-    [{x:.50,y:.15,t:'「关忠节公祠」门额',d:'门额「关忠节公祠」，「忠节」是关天培殉国后清廷所赐谥号，两侧楹联记其战功与谥号。1841 年 2 月，英军总攻虎门横档、威远诸炮台，关天培坐镇靖远炮台，率部死守，在援兵未至、炮台被攻破的情况下力战殉国，部属多数同时战死。虎门一役，是鸦片战争中最惨烈的一节。祠内把虎门诸炮台的位置画成一张图，看图才明白当时为何守不住。'}],
-    [{x:.50,y:.34,t:'祠门与院落',d:'祠前甬道直通正门，青砖小瓦、木门石鼓，保持旧制。关天培祠在淮安古城内，是后人纪念这位民族英雄的祠堂，现为淮安重要的爱国主义教育场所。祠不大，一进院落，展陈以虎门之战与清代海防为主线。从祠门出来走不远就是镇淮楼与淮安府署，古城几处纪念地步行即可串成一条线。院里常设讲解，寒暑假来的学生最多。'}]
+    [{x:.46,y:.17,t:'「关忠节公祠」门额',d:'门额「关忠节公祠」，「忠节」是关天培殉国后清廷所赐谥号，两侧楹联记其战功与谥号。1841 年 2 月，英军总攻虎门横档、威远诸炮台，关天培坐镇靖远炮台，率部死守，在援兵未至、炮台被攻破的情况下力战殉国，部属多数同时战死。虎门一役，是鸦片战争中最惨烈的一节。祠内把虎门诸炮台的位置画成一张图，看图才明白当时为何守不住。'}],
+    [{x:.72,y:.55,t:'祠史展柜',d:'正厅沿墙设玻璃展柜，陈列祠史与虎门之战资料，上方悬关天培朝服画像。祠不大，一进院落，展陈以虎门之战与清代海防为主线。关天培祠在淮安古城内，是后人纪念这位民族英雄的祠堂，现为淮安重要的爱国主义教育场所。从祠门出来走不远就是镇淮楼与淮安府署，古城几处纪念地步行即可串成一条线。院里常设讲解，寒暑假来的学生最多。'}]
   ],
   gongcheng: [
     [{x:.50,y:.55,t:'亭中石碑',d:'亭内石碑铭刻攻城经过与阵亡将士姓名。1945 年 9 月，新四军攻克淮阴城，歼灭拒降的伪军，这是华中地区抗战胜利后的一次重要攻城战。战斗从拂晓打到黄昏，突破口在城东南，登城的突击队伤亡最重。此役使苏中、苏北、淮南、淮北几块解放区连成一片，也为苏皖边区政府在淮阴成立创造了条件。'}],
@@ -1314,7 +1351,7 @@ var SITES = [
   { id:'guantianpei', no:5, name:'关天培祠', short:'关天培祠', district:'淮安区', x:642, y:420, lon:119.1400, lat:33.5060, ch:'关',
     story:'淮安区，一座祠堂纪念着鸦片战争中的民族英雄关天培。1841 年虎门之战，身为广东水师提督的他率部死战，壮烈殉国。',
     source:'据关天培祠公开资料整理',
-    shots:[{n:'祠内关天培像',c:'正厅悬挂关天培画像，两侧为展柜'},{n:'门额',c:'门额「关忠节公祠」'},{n:'正门院落',c:'青砖祠门与院落甬道'}],
+    shots:[{n:'祠内关天培像',c:'正厅悬挂关天培画像，两侧为展柜'},{n:'祠门门额',c:'门额「关忠节公祠」与两侧楹联'},{n:'祠内展陈',c:'正厅展柜与院落采光'}],
     details:[
       ['人物','关天培（1781—1841），江苏淮安人，清代广东水师提督，鸦片战争中的抗英名将。'],
       ['殉国','1841 年 2 月，英军进攻虎门，关天培率部坚守炮台，力战殉国，谥「忠节」。'],
@@ -1342,7 +1379,7 @@ var SITES = [
   { id:'liulaozhuang', no:7, name:'刘老庄八十二烈士陵园', short:'刘老庄烈士陵园', district:'淮阴区', x:512, y:205, lon:119.0500, lat:33.7800, ch:'烈',
     story:'1943 年 3 月，新四军某部四连 82 名官兵在刘老庄阻击日军，掩护淮海区党政军领导机关转移。他们连续打退敌人多次进攻，从清晨战至黄昏，全部壮烈牺牲。',
     source:'据刘老庄八十二烈士陵园公开资料整理',
-    shots:[{n:'八十二烈士纪念碑',c:'高 19.43 米，形如架立钢枪'},{n:'纪念广场',c:'碑、花坛与红旗'},{n:'纪念林石',c:'「刘老庄八十二烈士纪念林」'}],
+    shots:[{n:'八十二烈士纪念碑',c:'高 19.43 米，形如架立钢枪'},{n:'砥柱雕塑',c:'纪念园「砥柱」主题雕塑'},{n:'纪念馆',c:'八十二烈士纪念馆'}],
     details:[
       ['战斗','1943 年 3 月，新四军第三师第七旅第十九团第四连 82 名官兵，在刘老庄一带阻击日军，掩护淮海区党政军领导机关转移。'],
       ['结果','全连从清晨战至黄昏，连续打退敌人多次进攻，最终全部壮烈牺牲，被称为「刘老庄连」。'],
@@ -1356,7 +1393,7 @@ var SITES = [
   { id:'suwan', no:8, name:'苏皖边区政府旧址纪念馆', short:'苏皖边区政府', district:'清江浦区', x:566, y:378, lon:119.0300, lat:33.5900, ch:'苏',
     story:'1945 年 11 月 1 日，苏皖边区政府在清江成立，辖苏、皖、豫三省 53 个县，人口约 2300 万，被誉为「边区建设的楷模」。今天的清江浦，还留着当年的院墙和门楼。',
     source:'据苏皖边区政府旧址纪念馆、江苏省地方志公开资料整理',
-    shots:[{n:'旧址大门',c:'清江浦区淮海南路'},{n:'基本陈列',c:'边区的政治、经济与文化'},{n:'人物雕塑',c:'边区领导人群像'}],
+    shots:[{n:'旧址大门',c:'清江浦区淮海南路'},{n:'基本陈列',c:'边区的政治、经济与文化'},{n:'复原场景',c:'战斗场景复原与边区领导人像'}],
     details:[
       ['成立','1945 年 11 月 1 日，苏皖边区政府在清江市（今淮安市区）成立，主席李一氓。它是继陕甘宁边区政府之后又一模范红色民主政权。'],
       ['辖区','由苏中、苏北、淮南、淮北四块解放区组成，辖 53 个县，涉及江苏、安徽、河南三省，面积约 10.5 万平方公里，人口约 2300 万。'],
@@ -1384,7 +1421,7 @@ var SITES = [
   { id:'zel', no:10, name:'周恩来纪念馆', short:'周恩来纪念馆', district:'淮安区', x:705, y:430, lon:119.1470, lat:33.5083, ch:'周',
     story:'桃花垠畔，一座俯视呈「人」字形的建筑静立水边。1992 年建成开放，馆区七成为水面，主馆与附馆由长廊相连。厅内陈列着周恩来从淮安少年到共和国总理的一生。',
     source:'据周恩来纪念馆公开资料整理',
-    shots:[{n:'桃花垠全景',c:'湖心岛、水面与淮安城'},{n:'主馆正面',c:'台阶拾级而上，直抵主馆'},{n:'瞻仰大厅',c:'汉白玉坐像与浮雕'},{n:'汉白玉坐像',c:'取总理晚年形象'}],
+    shots:[{n:'桃花垠全景',c:'湖心岛、水面与淮安城'},{n:'主馆与湖景',c:'桃花垠水面与主馆，2026 年 12 月实拍'},{n:'主馆正面',c:'四坡顶主馆与 51 级台阶'},{n:'主馆门额',c:'邓小平题「周恩来纪念馆」'},{n:'陈列馆',c:'附馆·生平业绩陈列馆'}],
     details:[
       ['建筑格局','主馆坐落在桃花垠的湖心岛上，馆区总面积约 40 万平方米，其中水面约占七成。主馆与附馆之间以长廊相连，形成「人」字形的平面。'],
       ['基本陈列','《人民总理周恩来》基本陈列按生平分为多个部分，展出照片、文献与实物，另有仿西花厅、岚山诗碑等纪念设施。'],
@@ -1756,7 +1793,7 @@ function positionSpots(){
   var stage=$('#vrStage'); if(!stage) return;
   var W=stage.clientWidth, H=stage.clientHeight;
   var im=VR.imgs[VR.idx]; if(!im||!im.naturalWidth) return;
-  var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight)*VR.zoom;
+  var cover=vrScale(im,W,H);
   var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
   var maxX=Math.max(0,(dw-W)/2), maxY=Math.max(0,(dh-H)/2);
   var dx=(W-dw)/2+VR.ox*maxX, dy=(H-dh)/2+VR.oy*maxY;
@@ -1828,9 +1865,9 @@ function paintVR(){
   var W=stage.clientWidth, H=stage.clientHeight;
   var im=VR.imgs[VR.idx];
   var dpr=Math.min(1.5, window.devicePixelRatio||1);
-  /* 画布设备像素不超过源图能提供的细节，否则浏览器会把小图插值放大，画面发糊 */
+  /* 画布设备像素不超过源图原生像素，否则浏览器会把小图插值放大，画面发糊 */
   if(im && im.naturalWidth){
-    dpr=Math.min(dpr, Math.max(1, sceneBase(im,W,H)*VR.zoom*(im.naturalWidth/W)));
+    dpr=Math.min(dpr, Math.max(1, 1/Math.max(sceneBase(im,W,H),1e-4)));
   }
   if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){
     c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
@@ -1848,30 +1885,18 @@ function paintVR(){
   positionSpots();
 }
 
-/* 源图最多放大到 native 的 1.05 倍，再大就是插值出来的糊图 */
-var VR_MAX_UP=1.05;
+/* 源图够大就铺满裁切；源图小于舞台时按原生像素完整显示，宁留深色边也不放大——
+   放大是插值，只会把画面变糊，且绝不用模糊副本去补边 */
 function sceneBase(im,W,H){
   var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight);
-  var cap=im.naturalWidth*VR_MAX_UP/W;
-  return Math.min(cover, Math.max(cap, 0.4));
+  if(cover<=1) return cover;
+  return Math.min(W/im.naturalWidth,H/im.naturalHeight,1);
 }
+function vrScale(im,W,H){ return sceneBase(im,W,H)*VR.zoom; }
 
 function drawScene(x,W,H,im){
-  var base=sceneBase(im,W,H);
-  var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight);
-  var scale=base*VR.zoom;
+  var scale=vrScale(im,W,H);
   var dw=im.naturalWidth*scale, dh=im.naturalHeight*scale;
-  /* 放大受限后若铺不满舞台，用同图的模糊底补位，不留黑边 */
-  if(dh<H || dw<W){
-    x.save();
-    var bs=cover*1.06;
-    var bw=im.naturalWidth*bs, bh=im.naturalHeight*bs;
-    if('filter' in x) x.filter='blur(26px) brightness(.55)';
-    x.globalAlpha=('filter' in x)?1:.9;
-    x.drawImage(im,(W-bw)/2,(H-bh)/2,bw,bh);
-    x.restore();
-    if(!('filter' in x)){ x.fillStyle='rgba(10,10,12,.72)'; x.fillRect(0,0,W,H); }
-  }
   var maxX=Math.max(0,(dw-W)/2), maxY=Math.max(0,(dh-H)/2);
   var ox=VR.ox*maxX, oy=VR.oy*maxY;
   var dx=(W-dw)/2+ox, dy=(H-dh)/2+oy;
@@ -1926,7 +1951,7 @@ function vrGyro(){
     var W=stage().clientWidth, H=stage().clientHeight;
     var im=VR.imgs[VR.idx];
     if(!im||!im.naturalWidth) return;
-    var cover=Math.max(W/im.naturalWidth,H/im.naturalHeight)*VR.zoom;
+    var cover=vrScale(im,W,H);
     var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
     var maxX=Math.max(1,(dw-W)/2), maxY=Math.max(1,(dh-H)/2);
     VR.ox=Math.max(-1,Math.min(1,VR.ox-(e.clientX-VR.px)/maxX));
@@ -1964,7 +1989,7 @@ function vrShoot(){
   else{ H=900; W=Math.max(240,Math.round(900*sw/sh)); }
   var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   var x=cv.getContext('2d');
-  var cover=Math.max(sw/im.naturalWidth,sh/im.naturalHeight)*VR.zoom;
+  var cover=vrScale(im,sw,sh);
   var dw=im.naturalWidth*cover, dh=im.naturalHeight*cover;
   var maxX=Math.max(0,(dw-sw)/2), maxY=Math.max(0,(dh-sh)/2);
   var cx=(sw-dw)/2+VR.ox*maxX, cy=(sh-dh)/2+VR.oy*maxY;
